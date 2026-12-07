@@ -938,13 +938,14 @@ var SRC = {
   kouriBeach: {name:'るるぶ｜古宇利ビーチ', url:'https://rurubu.jp/andmore/spot/80043125/beach'},
   av: {name:'るるぶ｜美浜アメリカンビレッジ', url:'https://rurubu.jp/andmore/spot/80043297'},
   booking: {name:'Booking.com 房源頁（使用者截圖）', url:''},
+  guide: {name:'琉球の宿 入住指南（店家提供，2026/11）', url:''},
   car: {name:'沖縄租車 預約資料（使用者提供）', url:'https://tc.tabirai.net/car/okinawa/company/carrental-okinawa/branch/?PID=5382'}
 };
 
 var META = {
   title: '沖繩 5 天 4 夜（修改版）',
   dates: '2027/4/16（五）～ 4/20（二）',
-  lodgingLabel: '琉球の宿｜恩納村真栄田・待訂',
+  lodgingLabel: '琉球の宿｜恩納村真栄田・已訂',
   flightGo: '去程航班：待訂',
   flightBack: '回程航班：待訂',
   car: '沖縄租車 Vellfire 同等級（禁煙）',
@@ -959,7 +960,7 @@ var PLACES = {
   naminoue:  {name:'波上宮＋波之上海灘', jp:'波上宮', lat:26.2213, lng:127.6715},
   kokusai:   {name:'國際通＋牧志市場', jp:'第一牧志公設市場', lat:26.2143, lng:127.6858},
   parco:     {name:'PARCO CITY', jp:'サンエー浦添西海岸 PARCO CITY', lat:26.2606, lng:127.6994},
-  lodging:   {name:'琉球の宿（待訂）', jp:'恩納村真栄田', lat:26.4395, lng:127.7810, approx:true, icon:'home',
+  lodging:   {name:'琉球の宿', jp:'恩納村真栄田', lat:26.4395, lng:127.7810, approx:true, icon:'home',
               addr:'沖縄県恩納村真栄田'},
   seaside:   {name:'宜野灣海濱公園', jp:'宜野湾海浜公園 トロピカルビーチ', lat:26.2783, lng:127.7318, icon:'fire'},
   stayBeach: {name:'住宿附近海灘', jp:'真栄田 ビーチ', lat:26.4378, lng:127.7786, approx:true},
@@ -1002,11 +1003,20 @@ var INFO = {
     {k:'停車', v:'車位數與收費', s:'tbc'}
   ],
   lodging: [
-    {k:'狀態', v:'待訂（Booking 可在 4/11 前免費取消）', s:'tbc'},
-    {k:'地址', v:'沖縄県恩納村真栄田（詳細地址訂房後再看）', s:'ok', src:'booking'},
-    {k:'房型', v:'雙臥室 60㎡：閣樓半雙人床 ×4＋日式床鋪 ×2，大理石大浴缸', s:'ok', src:'booking'},
-    {k:'停車', v:'能否停 Vellfire 要問屋主', s:'tbc'},
-    {k:'入住／退房時間', v:'尚未確認', s:'tbc'}
+    {k:'狀態', v:'已訂（Booking；4/11 前可免費取消）', s:'ok', src:'guide'},
+    {k:'地址', v:'沖縄県恩納村真栄田（詳細地址看 Booking）', s:'ok', src:'booking'},
+    {k:'入住', v:'15:00 起；不能提早入住，入住前後也不寄放行李', s:'ok', src:'guide'},
+    {k:'退房', v:'10:00 前；鑰匙放回鑰匙盒', s:'ok', src:'guide'},
+    {k:'停車', v:'專用車位 1 個（從前面數第 2 格 No.2），不能停其他格或路邊；Vellfire 尺寸未特別說明', s:'ok', src:'guide'},
+    {k:'房型', v:'閣樓 2 層各 2 張半雙人床＋客廳榻榻米床墊 2 組（最多 6 人）；120 吋投影機；大浴缸附電視', s:'ok', src:'guide'},
+    {k:'設備', v:'廚房（IH 爐、電子鍋、微波爐）、洗衣機＋烘乾機、露台桌；微波爐和 IH 同時用會跳電', s:'ok', src:'guide'},
+    {k:'規定', v:'全面禁菸（含電子菸）、22:00 後保持安靜、禁止派對與放煙火、室內脫鞋、門窗別一直開著（防蚊）', s:'ok', src:'guide'},
+    {k:'BBQ', v:'使用費 ¥3,000，自己清乾淨就免費；木炭、食材去超市買', s:'ok', src:'guide'},
+    {k:'垃圾', v:'分 4 類裝透明袋：可燃／寶特瓶（拿掉蓋子標籤、沖洗）／罐類／玻璃瓶，退房時留在房內', s:'ok', src:'guide'},
+    {k:'附近買東西', v:'真榮田共同賣店 車程 4 分（到 21:00）；LAWSON 讀谷長濱店 車程 4 分（24 小時）；Town Plaza Kanehide 讀谷店 車程 10 分（大超市，到 23:00）', s:'ok', src:'guide'},
+    {k:'附近景點', v:'瀨名波海灘 車程 3 分；青之洞窟（真榮田岬）5 分；殘波岬 10 分（看夕陽）', s:'ok', src:'guide'},
+    {k:'退房前', v:'關冷氣燈具家電、登出 Netflix／YouTube、垃圾分類、塞回浴缸塞子、鎖門放回鑰匙', s:'ok', src:'guide'},
+    {k:'聯絡屋主', v:'用 Booking 的訊息功能；緊急：警察 110、救護車／火災 119', s:'ok', src:'guide'}
   ],
   seaside: [
     {k:'2027 舉辦日', v:'使用者告知 4/17（六）；官方 2027 正式公告查詢時尚未發布', s:'tbc', src:'kaiensai'},
@@ -1108,8 +1118,9 @@ var DAYS = [
    {t:'11:55', end:'14:00', place:'kokusai', mode:'car', est:15, title:'國際通＋牧志市場＋午餐', todo:'停附近收費停車場，逛國際通、市場、吃午餐。', tags:['🆓','💴 午餐'],
     steps:['停車（避開機械式車位）','步行逛國際通','進牧志公設市場，1 樓挑海鮮','2 樓食堂代煮當午餐','逛平和通、市場本通，走回停車場'], food:['makishi2f','hanagasa']},
    {t:'14:30', end:'16:30', place:'parco', mode:'car', est:20, title:'PARCO CITY＋3COINS+', todo:'逛街、買小東西，累了就直接回住宿。', tags:['累了可跳過'], skip:true, food:['parcoFood']},
-   {t:'17:30', end:'', place:'lodging', mode:'car', est:45, title:'抵達恩納入住', todo:'入住、整理行李。', tags:['🏠 待訂'],
-    notes:['若跳過 PARCO CITY，從國際通直接開過來約 55 分鐘。']},
+   {t:'17:30', end:'', place:'lodging', mode:'car', est:45, title:'抵達恩納入住', todo:'入住、整理行李。', tags:['🏠 15:00 後入住'],
+    notes:['若跳過 PARCO CITY，從國際通直接開過來約 55 分鐘。','15:00 前不能入住、也不能先寄放行李。','鑰匙盒密碼當天看 Booking 訊息；車停專用 No.2 車位。']},
+   {t:'18:15', end:'18:45', pending:'住宿附近', title:'超市採買', todo:'買早餐、飲料：LAWSON 讀谷長濱店（車程 4 分，24 小時）或 Town Plaza Kanehide 讀谷店（車程 10 分，到 23:00）。', tags:['可跳過']},
    {t:'19:00', end:'', pending:'待選', title:'住宿附近晚餐', todo:'店家待選。', food:[]}
  ]},
  {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
@@ -1151,7 +1162,7 @@ var DAYS = [
    {t:'20:00', end:'', place:'lodging', mode:'car', est:50, title:'回到住宿', todo:'休息、整理行李。'}
  ]},
  {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
-   {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
+   {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房（最晚 10:00）。', notes:['垃圾分 4 類留在房內、塞回浴缸塞子、登出 Netflix／YouTube、鎖門把鑰匙放回鑰匙盒。']},
    {t:'09:40', end:'13:00', place:'okiworld', mode:'car', est:70, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
     steps:['停免費停車場','玉泉洞（全長約 890 公尺，步行參觀）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood']},
    {t:'13:00', end:'14:00', pending:'待選', title:'南部午餐', todo:'店家待選。', food:['hamabe','owFood']},
@@ -1165,7 +1176,7 @@ var DAYS = [
 var POOL = {
   cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌'],
   wish: ['首里城','Tabino Cafe','BiseStyle','Hoppepan 麵包店','はま寿司','Kurumaebi Kitchen','TAMAYA 漁師食堂','大ばんぶる舞 本部店','通堂拉麵','燒肉店','壽喜燒店'],
-  todo: ['訂琉球の宿（免費取消），問屋主 Vellfire 停不停得下','改機票（新去回程航班）','煙火正式時間、入場券、停車券','預約浴衣妝髮（中部的店）','名護晚餐訂位']
+  todo: ['問屋主 No.2 車位停不停得下 Vellfire','改機票（新去回程航班）','煙火正式時間、入場券、停車券','預約浴衣妝髮（中部的店）','名護晚餐訂位']
 };
 </script>
 <script>
