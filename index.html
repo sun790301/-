@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>沖繩 5 天 4 夜｜動態地圖行程</title>
+<title>沖繩 6 天 5 夜｜動態地圖行程</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <style>/* required styles */
@@ -692,7 +692,7 @@ h1,h2,h3{font-weight:400;margin:0;line-height:1.3}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;background:var(--paper)}
 .chip.tbc{background:var(--sand)}
-.days{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:1100px;margin:8px auto 0}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:1100px;margin:8px auto 0}
 .day-btn{min-width:0;border:var(--line) solid var(--ink);border-radius:var(--r-md);background:var(--paper);padding:4px 0 3px;display:flex;flex-direction:column;align-items:center;line-height:1.2;transition:transform .15s}
 .day-btn b{font-weight:400;font-size:17px;font-variant-numeric:tabular-nums}
 .day-btn small{font-size:11.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px}
@@ -841,7 +841,7 @@ details[open] summary::after{content:"－"}
 <header class="top">
   <div class="top-row">
     <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M13 31c5-2 6-9 11-11s8 2 11 0" fill="none" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/><circle cx="31" cy="15" r="4" fill="#F6D27A" stroke="#3E3A39" stroke-width="2.5"/></svg>
-    <h1 id="title">沖繩 5 天 4 夜<small id="dates"></small></h1>
+    <h1 id="title">沖繩 6 天 5 夜<small id="dates"></small></h1>
   </div>
   <div class="chips" id="chips"></div>
   <div class="days" id="days" role="tablist" aria-label="選擇日期"></div>
@@ -918,7 +918,7 @@ details[open] summary::after{content:"－"}
    調整順序：搬動 stops 陣列裡的項目，地圖、時間軸、資訊卡會一起更新。
    查詢日期：官方資料皆於 2026-11-11 查詢；2027 年資訊請出發前再確認。
    ===================================================================== */
-var QUERY_DATE = '2026-11-11';
+var QUERY_DATE = '2026-11-11';  /* 4/15 航班、Y's Inn、AEON、通堂拉麵於 2026-12-20 更新 */
 
 var SRC = {
   churaumiShow: {name:'沖縄美ら海水族館 官網｜オキちゃん劇場', url:'https://churaumi.okinawa/en/program/surrounding-area/1459390261'},
@@ -939,15 +939,21 @@ var SRC = {
   av: {name:'るるぶ｜美浜アメリカンビレッジ', url:'https://rurubu.jp/andmore/spot/80043297'},
   booking: {name:'Booking.com 房源頁（使用者截圖）', url:''},
   guide: {name:'琉球の宿 入住指南（店家提供，2026/11）', url:''},
+  flight: {name:'中華航空 訂單（使用者提供，時間已異動）', url:''},
+  yinn: {name:"Y's Inn Naha Oroku Ekimae 訂單（使用者提供）", url:''},
+  aeon: {name:'流通ニュース｜AEON 那霸店營業時間', url:'https://www.ryutsuu.biz/store/p071415.html'},
+  tsudo: {name:'るるぶ｜通堂 小禄本店', url:'https://rurubu.jp/andmore/spot/80042405'},
   car: {name:'沖縄租車 預約資料（使用者提供）', url:'https://tc.tabirai.net/car/okinawa/company/carrental-okinawa/branch/?PID=5382'}
 };
 
 var META = {
-  title: '沖繩 5 天 4 夜（修改版）',
-  dates: '2027/4/16（五）～ 4/20（二）',
-  lodgingLabel: '琉球の宿｜恩納村真栄田・已訂',
-  flightGo: '去程航班：待訂',
-  flightBack: '回程航班：待訂',
+  title: '沖繩 6 天 5 夜・琉球海炎祭',
+  dates: '2027/4/15（四）～ 4/20（二）',
+  people: '6 大 2 小（小孩 7、10 歲）',
+  lodgingLabel: "4/15 Y's Inn 小祿・已訂",
+  lodgingLabel2: '4/16-20 琉球の宿 恩納村真栄田・已訂',
+  flightGo: 'CI132 4/15 15:15 高雄 → 18:05 那霸',
+  flightBack: 'CI133 4/20 19:05 那霸 → 19:50 高雄',
   car: '沖縄租車 Vellfire 同等級（禁煙）',
   carDetail: '4/16 10:00 取車 → 4/20 17:00 還車｜那霸機場店｜含安心保險 ¥60,500'
 };
@@ -957,6 +963,10 @@ var PLACES = {
   airport:   {name:'那霸機場', jp:'那覇空港', lat:26.2066, lng:127.6508, icon:'plane'},
   rental:    {name:'沖縄租車 那霸機場店', jp:'沖縄レンタカー 那覇空港店 豊見城市名嘉地256-5', lat:26.1937, lng:127.6590, approx:true, icon:'car',
               addr:'沖縄県豊見城市名嘉地256-5', tel:'0988-508-070'},
+  yinn:      {name:"Y's Inn 那霸小祿站前", jp:"Y's Inn Naha Oroku Ekimae 那覇市金城5-9-1", lat:26.1968, lng:127.6664, approx:true, icon:'home',
+              addr:'沖縄県那覇市金城5-9-1'},
+  aeon:      {name:'AEON 那霸店', jp:'イオン那覇店', lat:26.1957, lng:127.6684, approx:true},
+  tsudo:     {name:'通堂拉麵 小祿本店', jp:'通堂 小禄本店 那覇市金城5-4-6', lat:26.1984, lng:127.6676, approx:true},
   naminoue:  {name:'波上宮＋波之上海灘', jp:'波上宮', lat:26.2213, lng:127.6715},
   kokusai:   {name:'國際通＋牧志市場', jp:'第一牧志公設市場', lat:26.2143, lng:127.6858},
   parco:     {name:'PARCO CITY', jp:'サンエー浦添西海岸 PARCO CITY', lat:26.2606, lng:127.6994},
@@ -978,7 +988,27 @@ var PLACES = {
 /* 景點官方／查詢資料。status: ok = 已查到；tbc = 待確認 */
 var INFO = {
   airport: [
-    {k:'航班', v:'去程、回程都待訂', s:'tbc'}
+    {k:'去程', v:'4/15（四）CI132 中華航空 A321neo 經濟艙｜15:15 高雄小港 → 18:05 那霸', s:'ok', src:'flight'},
+    {k:'回程', v:'4/20（二）CI133 中華航空 A321neo 經濟艙｜19:05 那霸 → 19:50 高雄小港', s:'ok', src:'flight'},
+    {k:'行李', v:'托運 23kg＋手提 7kg', s:'ok', src:'flight'},
+    {k:'票價', v:'一人 NT$9,931', s:'ok', src:'flight'},
+    {k:'提醒', v:'航班時間已異動過，以上為最新時間；國際線建議起飛前 2 小時到機場', s:'ok'}
+  ],
+  yinn: [
+    {k:'狀態', v:'已訂 1 晚（4/15→4/16），總價 NT$9,011，可免費取消', s:'ok', src:'yinn'},
+    {k:'地址', v:'沖縄県那覇市金城5-9-1（單軌電車小祿站前）', s:'ok', src:'yinn'},
+    {k:'入住／退房', v:'16:00 後入住｜10:00 前退房', s:'ok', src:'yinn'},
+    {k:'交通', v:'飯店沒有機場接送；從機場搭單軌電車到小祿站 2 站，或搭計程車（8 人要 2 台）', s:'tbc'},
+    {k:'4/16 去取車', v:'租車公司有「指定飯店接駁（範圍內）」，出發前用 LINE 或電話跟沖縄租車確認接送時間地點', s:'tbc', src:'car'}
+  ],
+  aeon: [
+    {k:'營業時間', v:'1F 超市、藥妝到 23:00｜2～3F 專門店到 22:00｜全年無休', s:'ok', src:'aeon'},
+    {k:'位置', v:'跟 Y\'s Inn 同一區，走路幾分鐘', s:'ok'}
+  ],
+  tsudo: [
+    {k:'營業時間', v:'11:00～隔天 0:30（0:00 最後點餐），不定休', s:'ok', src:'tsudo'},
+    {k:'訂位', v:'網路上沒寫可以訂位，現場排隊', s:'ok', src:'tsudo'},
+    {k:'地址', v:'那霸市金城5-4-6，離 Y\'s Inn 走路幾分鐘', s:'ok', src:'tsudo'}
   ],
   rental: [
     {k:'取車', v:'2027/4/16（五）10:00', s:'ok', src:'car'},
@@ -986,7 +1016,7 @@ var INFO = {
     {k:'店舖', v:'那霸機場店｜沖縄県豊見城市名嘉地256-5｜0988-508-070', s:'ok', src:'car'},
     {k:'車型', v:'VELLFIRE 同等級・禁煙車・1 台', s:'ok', src:'car'},
     {k:'費用', v:'基本 ¥55,000＋安心保險 ¥5,500＝¥60,500', s:'ok', src:'car'},
-    {k:'接駁', v:'機場到店舖的接駁車位置與班次', s:'tbc'}
+    {k:'接駁', v:'機場與指定飯店接駁（範圍內）；4/16 從小祿 Y\'s Inn 出發，要事先確認接送時間', s:'tbc'}
   ],
   naminoue: [
     {k:'參拜時間', v:'9:00～17:00（社務所），無固定公休', s:'ok', src:'naminoue'},
@@ -1003,7 +1033,7 @@ var INFO = {
     {k:'停車', v:'車位數與收費', s:'tbc'}
   ],
   lodging: [
-    {k:'狀態', v:'已訂（Booking；4/11 前可免費取消）', s:'ok', src:'guide'},
+    {k:'狀態', v:'已訂 4 晚（4/16→4/20），總價 NT$18,385（Booking；4/11 前可免費取消）', s:'ok', src:'guide'},
     {k:'地址', v:'沖縄県恩納村真栄田（詳細地址看 Booking）', s:'ok', src:'booking'},
     {k:'入住', v:'15:00 起；不能提早入住，入住前後也不寄放行李', s:'ok', src:'guide'},
     {k:'退房', v:'10:00 前；鑰匙放回鑰匙盒', s:'ok', src:'guide'},
@@ -1024,6 +1054,8 @@ var INFO = {
     {k:'煙火時間（參考 2026）', v:'19:00 開始，約 1 小時', s:'tbc', src:'kaiensai'},
     {k:'🎫 入場券', v:'每區都要買票；0～6 歲自由區免費；2026 年早割 2/4、一般 2/21 開賣', s:'tbc', src:'kaiensai'},
     {k:'🅿️ 停車券', v:'另外購買（入場券不含停車）；2026 年 ¥4,900、14:30～21:00 可用；當天原則上不賣、會賣完', s:'tbc', src:'kaiensai'},
+    {k:'🎫 我們的票', v:'12/25 早鳥：SA 區自由席 ×8，一人 ¥10,000', s:'tbc'},
+    {k:'🅿️ 我們的停車券', v:'¥4,900，大家分攤', s:'tbc'},
     {k:'官網', v:'ryukyu-kaiensai.com', s:'ok', src:'kaiensaiOfficial'}
   ],
   stayBeach: [
@@ -1091,9 +1123,11 @@ var FOOD = {
   inoh:      {name:'水族館 4F 餐廳「イノー」', dish:'海景自助式午餐', from:'館內', hours:'待確認', s:'tbc', q:'レストラン イノー 美ら海水族館'},
   sorahashi: {name:'古宇利島之驛 Sorahashi', dish:'輕食、飲料、伴手禮', from:'古宇利大橋島端，步行可到', hours:'9:00～19:00，不定休', s:'ok', q:'古宇利の駅 ソラハシ'},
   yanbaruF:  {name:'沖縄やんばる家', dish:'阿古豬炸豬排（需訂位）', from:'從古宇利島開車約 30 分（位置待確認）', hours:'待確認', s:'tbc', q:'沖縄やんばる家'},
-  banburu:   {name:'大ばんぶる舞 本部店', dish:'（你的候選清單）', from:'本部町，待確認', hours:'待確認', s:'tbc', q:'大ばんぶる舞 本部店'},
+  banburu:   {name:'漁師食堂 大ばんぶる舞 本部店', dish:'海鮮丼、漁師料理（推薦清單）', from:'本部町，待確認', hours:'待確認', s:'tbc', q:'大ばんぶる舞 本部店'},
   hamabe:    {name:'浜辺の茶屋', dish:'海景咖啡、輕食', from:'從沖繩世界開車約 15 分（待確認）', hours:'待確認', s:'tbc', q:'浜辺の茶屋 南城市'},
   owFood:    {name:'沖繩世界園內餐廳', dish:'沖繩料理自助餐（待確認）', from:'園內', hours:'待確認', s:'tbc', q:'おきなわワールド レストラン'},
+  tsudoF:    {name:'通堂拉麵 小祿本店', dish:'男味（豚骨）／女味（雞湯）拉麵', from:'從 Y\'s Inn 步行幾分鐘', hours:'11:00～0:30（0:00 L.O.）', s:'ok', q:'通堂 小禄本店'},
+  aeonF:     {name:'AEON 那霸店 美食街／超市', dish:'先買點小東西給小孩墊胃', from:'AEON 館內', hours:'超市到 23:00', s:'ok', q:'イオン那覇店'},
   pancake:   {name:'幸せのパンケーキ 瀨長島店', dish:'舒芙蕾鬆餅（你的候選清單）', from:'ウミカジテラス內', hours:'待確認', s:'tbc', q:'幸せのパンケーキ ウミカジテラス'}
 };
 
@@ -1109,9 +1143,18 @@ var FOOD = {
   fixed:true   固定行程
 */
 var DAYS = [
+ {date:'4/15', wd:'四', title:'抵達＋小祿', color:'#F7C9B8', stops:[
+   {t:'18:05', end:'19:00', place:'airport', title:'抵達那霸機場', todo:'CI132 15:15 高雄出發，18:05 抵達；入境、領行李。', tags:['✈️ CI132'], fixed:true},
+   {t:'19:20', end:'19:40', place:'yinn', mode:'rail', est:15, title:"小祿 Y's Inn 放行李", todo:'搭單軌電車到小祿站（2 站）或計程車，Check-in 放行李（16:00 後可入住）。', tags:['🏠 已訂'],
+    notes:["飯店沒有機場接送（機場接送是租車公司的）。",'8 人＋行李搭計程車要 2 台。']},
+   {t:'19:45', end:'21:30', place:'aeon', mode:'walk', est:5, title:'AEON 那霸店', todo:'逛街、超市採買。專門店 22:00 關，所以先逛再吃。', tags:['🛒 專門店到 22:00'], food:['aeonF'],
+    notes:['小孩會餓的話，先在美食街或超市買點小東西墊胃。']},
+   {t:'21:40', end:'22:40', place:'tsudo', mode:'walk', est:5, title:'通堂拉麵 小祿本店', todo:'吃拉麵當晚餐。不能訂位，現場排隊。', tags:['🍜 營業到 00:30'], food:['tsudoF']},
+   {t:'22:50', end:'', place:'yinn', mode:'walk', est:5, title:"回 Y's Inn 休息", todo:'早點睡，隔天 10:00 取車。'}
+ ]},
  {date:'4/16', wd:'五', title:'那霸＋購物', color:'#A8D3E6', stops:[
-   {t:'上午', end:'09:45', place:'airport', title:'抵達那霸機場', todo:'領行李、找租車接駁車。', tags:['✈️ 航班待訂'], notes:['航班待訂，抵達時間確定後再更新。']},
-   {t:'10:00', end:'10:30', place:'rental', mode:'shuttle', est:15, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true,
+   {t:'09:30', end:'09:40', place:'yinn', title:"Y's Inn 退房", todo:'退房（10:00 前），等租車公司接送去取車。', tags:['🚐 租車公司接送'], notes:['事先跟沖縄租車確認飯店接送時間與上車地點。']},
+   {t:'10:00', end:'10:30', place:'rental', mode:'shuttle', est:10, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true,
     notes:['取車後才開始自駕。']},
    {t:'10:50', end:'11:40', place:'naminoue', mode:'car', est:20, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
     steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海、拍橋下風景','走回停車場'], food:[]},
@@ -1134,16 +1177,12 @@ var DAYS = [
    {t:'21:45', end:'', place:'lodging', mode:'car', est:40, estNote:'散場塞車，預估 1 小時以上', title:'散場回住宿', todo:'回住宿休息。', tags:['預估 1 小時以上']}
  ]},
  {date:'4/18', wd:'日', title:'海邊＋美國村', color:'#B9DAA5', stops:[
-   {t:'09:30', end:'10:15', place:'lodging', title:'睡飽、早餐', todo:'煙火隔天，慢慢來。'},
-   {t:'10:30', end:'12:30', title:'住宿附近玩水／散步', todo:'三選一，選定後地圖路線會更新。',
-    choice:{key:'d3am', options:[
-      {place:'stayBeach', mode:'walk', est:5, label:'住宿附近海灘'},
-      {place:'maeda', mode:'car', est:5, label:'真榮田岬'},
-      {place:'manzamo', mode:'car', est:15, label:'萬座毛'}
-    ]}},
-   {t:'12:30', end:'14:00', pending:'待選', title:'恩納附近午餐', todo:'店家待選。', food:['nakamura']},
-   {t:'15:00', end:'15:00', place:'lodging', mode:'car', est:10, title:'回住宿稍作休息後出發', todo:'15:00 出發往美國村。'},
-   {t:'15:35', end:'20:00', place:'av', mode:'car', est:35, title:'美國村', todo:'散步拍照、看夕陽、吃晚餐。', tags:['🆓'],
+   {t:'09:30', end:'10:00', place:'lodging', title:'睡飽、早餐', todo:'煙火隔天，慢慢來。'},
+   {t:'10:05', end:'11:00', place:'stayBeach', mode:'walk', est:5, title:'住宿附近海灘', todo:'走路到海灘玩水、散步。'},
+   {t:'11:10', end:'12:10', place:'maeda', mode:'car', est:5, title:'真榮田岬', todo:'看青之洞窟一帶的海、拍照。', tags:['🅿️ 每小時 ¥100']},
+   {t:'12:15', end:'13:30', pending:'待選', title:'恩納附近午餐', todo:'店家待選。', food:['nakamura']},
+   {t:'13:50', end:'14:40', place:'manzamo', mode:'car', est:20, title:'萬座毛', todo:'走步道看象鼻岩。', tags:['🎫 大人 ¥100']},
+   {t:'15:30', end:'20:00', place:'av', mode:'car', est:45, title:'美國村', todo:'散步拍照、看夕陽、吃晚餐。', tags:['🆓'],
     steps:['停車','散步、拍照（摩天輪、彩色街區）','到海邊步道看夕陽，預計日落約 18:50（行程預估）','19:00～20:00 晚餐'], food:['avDinner']},
    {t:'20:35', end:'', place:'lodging', mode:'car', est:35, title:'回住宿', todo:'早點休息，隔天 8:30 出發。'}
  ]},
@@ -1169,14 +1208,14 @@ var DAYS = [
    {t:'14:30', end:'15:15', place:'senaga', mode:'car', est:35, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓','時間夠才去'], skip:true, food:['pancake']},
    {t:'16:00', end:'16:20', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車。'},
    {t:'17:00', end:'17:20', place:'rental', mode:'car', est:20, title:'還車（固定 17:00）', todo:'17:00 準時還車，搭接駁車去機場。', tags:['⏰ 固定'], fixed:true, big:true},
-   {t:'17:40', end:'', place:'airport', mode:'shuttle', est:15, title:'抵達那霸機場', todo:'報到、登機。', tags:['✈️ 航班待訂']}
+   {t:'17:40', end:'19:05', place:'airport', mode:'shuttle', est:15, title:'那霸機場報到・回高雄', todo:'報到、登機。CI133 19:05 起飛，19:50 抵達高雄小港。', tags:['✈️ CI133'], fixed:true}
  ]}
 ];
 
 var POOL = {
   cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌'],
-  wish: ['首里城','Tabino Cafe','BiseStyle','Hoppepan 麵包店','はま寿司','Kurumaebi Kitchen','TAMAYA 漁師食堂','大ばんぶる舞 本部店','通堂拉麵','燒肉店','壽喜燒店'],
-  todo: ['問屋主 No.2 車位停不停得下 Vellfire','改機票（新去回程航班）','煙火正式時間、入場券、停車券','預約浴衣妝髮（中部的店）','名護晚餐訂位']
+  wish: ['Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','首里城','Hoppepan 麵包店','燒肉店','壽喜燒店'],
+  todo: ['12/25 海炎祭早鳥：SA 區自由席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','跟沖縄租車確認 4/16 飯店接送','問屋主 No.2 車位停不停得下 Vellfire','預約浴衣妝髮（中部的店）','名護晚餐訂位']
 };
 </script>
 <script>
@@ -1197,8 +1236,8 @@ var SVG = {
   car: '<svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="2.3" fill="#3E3A39"/><circle cx="16.5" cy="17" r="2.3" fill="#3E3A39"/></svg>',
   p: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5" fill="none" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
-function modeIcon(m){return m==='walk'?SVG.walk:(m==='shuttle'?SVG.shuttle:SVG.van);}
-function modeName(m){return m==='walk'?'步行':(m==='shuttle'?'接駁車':'自駕');}
+function modeIcon(m){return m==='walk'?SVG.walk:((m==='shuttle'||m==='rail')?SVG.shuttle:SVG.van);}
+function modeName(m){return m==='walk'?'步行':(m==='shuttle'?'接駁車':(m==='rail'?'單軌電車／計程車':'自駕'));}
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -1207,12 +1246,12 @@ function toMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(t||'');return m?(+m[1]*60+ +m
 function fmtDur(min){if(min==null||isNaN(min))return '—';if(min<60)return min+' 分';var h=Math.floor(min/60),m=min%60;return h+' 小時'+(m?(' '+m+' 分'):'');}
 function gmPlace(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.jp||p.name);}
 function gmQuery(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
-function gmDir(a,b,mode){return 'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lng+'&destination='+b.lat+','+b.lng+'&travelmode='+(mode==='walk'?'walking':'driving');}
+function gmDir(a,b,mode){return 'https://www.google.com/maps/dir/?api=1&origin='+a.lat+','+a.lng+'&destination='+b.lat+','+b.lng+'&travelmode='+(mode==='walk'?'walking':(mode==='rail'?'transit':'driving'));}
 var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 
 /* ---------- state ---------- */
-var choices = store.get('oki27:choices',{});
-var skips = store.get('oki27:skips',{});
+var choices = store.get('oki27v2:choices',{});
+var skips = store.get('oki27v2:skips',{});
 var dayIdx = 0, route = [], legs = [], cur = -1, playing = false, animId = null;
 
 /* Resolve a day's stops into timeline items and routable points */
@@ -1290,7 +1329,7 @@ function buildDay(d){
     });
   });
   document.querySelectorAll('.day-btn').forEach(function(b,i){b.setAttribute('aria-selected',i===d?'true':'false');});
-  store.set('oki27:day',d);
+  store.set('oki27v2:day',d);
 }
 
 var pinMarkers=[];
@@ -1327,7 +1366,7 @@ function redrawLeg(L0,fresh){
   L0.line=L.polyline(L0.coords,{color:INK,weight:walk?3:5,opacity:.9,dashArray:walk?'2 9':(sketch?'10 10':null),lineCap:'round',lineJoin:'round'}).addTo(layer);
   if(!walk){ L0.line.setStyle({}); }
   var mid=L0.coords[Math.floor(L0.coords.length/2)];
-  var txt=(walk?(L0.mode==='walk'?'🚶 ':'🚌 '):'🚗 ')+'約'+L0.est+'分'+(sketch?'・路線示意':'');
+  var txt=(walk?(L0.mode==='walk'?'🚶 ':(L0.mode==='rail'?'🚝 ':'🚌 ')):'🚗 ')+'約'+L0.est+'分'+(sketch?'・路線示意':'');
   L0.chip=L.marker(mid,{interactive:false,icon:L.divIcon({className:'',html:'<span class="leg-chip'+(sketch?' sketch':'')+'">'+txt+'</span>',iconSize:[0,0]})}).addTo(layer);
 }
 function markPins(){
@@ -1391,8 +1430,8 @@ function renderTimeline(items){
     ol.appendChild(li);
   });
   ol.querySelectorAll('.row[data-ri]').forEach(function(b){b.addEventListener('click',function(){jumpTo(+b.getAttribute('data-ri')); window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});});});
-  ol.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){var k=+b.getAttribute('data-k'),ck=b.getAttribute('data-ck'); if(k<0) delete choices[ck]; else choices[ck]=k; store.set('oki27:choices',choices); buildDay(dayIdx);});});
-  ol.querySelectorAll('input[data-sk]').forEach(function(c){c.addEventListener('change',function(){var k=c.getAttribute('data-sk'); if(c.checked) delete skips[k]; else skips[k]=true; store.set('oki27:skips',skips); buildDay(dayIdx);});});
+  ol.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){var k=+b.getAttribute('data-k'),ck=b.getAttribute('data-ck'); if(k<0) delete choices[ck]; else choices[ck]=k; store.set('oki27v2:choices',choices); buildDay(dayIdx);});});
+  ol.querySelectorAll('input[data-sk]').forEach(function(c){c.addEventListener('change',function(){var k=c.getAttribute('data-sk'); if(c.checked) delete skips[k]; else skips[k]=true; store.set('oki27v2:skips',skips); buildDay(dayIdx);});});
 }
 
 /* ---------- view helpers ---------- */
@@ -1450,7 +1489,7 @@ function animateLeg(li,done){
 function arrive(i){
   cur=i; markPins(); renderTimeline(resolveDay(dayIdx));
   var p=PLACES[route[i].place];
-  if(!vehicle){ ensureVehicle(route[i].mode==='walk'?'walk':(i===0&&dayIdx===0?'walk':'car'),[p.lat,p.lng]); }
+  if(!vehicle){ ensureVehicle(route[i].mode==='walk'?'walk':'car',[p.lat,p.lng]); }
   else vehicle.setLatLng([p.lat,p.lng]);
   openSheet(i);
   setTimeout(function(){focusPoint(L.latLng(p.lat,p.lng));},reduceMotion?0:340);
@@ -1502,7 +1541,7 @@ function autoAlerts(it){
     if(d!=null && d>toMin(h.close)) out.push('預計離開 '+s.end+' 晚於關門 '+h.close+'。');
   }
   if(it.place==='seaside' && a!=null && a<toMin('14:30')) out.push('2026 年停車場 14:30 才開放。');
-  if(it.place==='rental' && dayIdx===4) out.push('17:00 固定還車，16:00 前要開始加油、整理行李。');
+  if(it.place==='rental' && dayIdx===DAYS.length-1) out.push('17:00 固定還車，16:00 前要開始加油、整理行李。');
   return out.concat(s.alerts||[]);
 }
 function openSheet(i){
@@ -1546,7 +1585,7 @@ $('btnFit').addEventListener('click',function(){closeSheet(); fitDay();});
 
 /* ---------- static parts ---------- */
 $('dates').textContent=META.dates;
-$('chips').innerHTML=['🏠 '+META.lodgingLabel,'✈️ '+META.flightGo,'✈️ '+META.flightBack,'🚙 '+META.car,'🎆 4/17 煙火（固定）'].map(function(t,i){return '<span class="chip'+(/待/.test(t)?' tbc':'')+'">'+esc(t)+'</span>';}).join('');
+$('chips').innerHTML=['👨‍👩‍👧‍👦 '+META.people,'✈️ '+META.flightGo,'✈️ '+META.flightBack,'🏠 '+META.lodgingLabel,'🏠 '+META.lodgingLabel2,'🚙 '+META.car,'🎆 4/17 煙火（固定）'].map(function(t,i){return '<span class="chip'+(/待/.test(t)?' tbc':'')+'">'+esc(t)+'</span>';}).join('');
 $('days').innerHTML=DAYS.map(function(d,i){return '<button class="day-btn" role="tab" aria-selected="false" data-d="'+i+'"><b>'+d.date+'</b><small>'+d.wd+'・'+esc(d.title)+'</small></button>';}).join('');
 document.querySelectorAll('.day-btn').forEach(function(b){b.addEventListener('click',function(){buildDay(+b.getAttribute('data-d'));});});
 $('todo').innerHTML=POOL.todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
@@ -1556,7 +1595,7 @@ $('qdate').textContent=QUERY_DATE;
 $('srcList').innerHTML=Object.keys(SRC).map(function(k){var s=SRC[k];return '<li>'+(s.url?'<a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':esc(s.name))+'</li>';}).join('');
 
 window.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); if(e.key==='Escape') closeSheet(); });
-var startDay=store.get('oki27:day',0); if(!(startDay>=0&&startDay<DAYS.length)) startDay=0;
+var startDay=store.get('oki27v2:day',0); if(!(startDay>=0&&startDay<DAYS.length)) startDay=0;
 buildDay(startDay);
 window.__trip={next:next,prev:prev,buildDay:buildDay,state:function(){return {day:dayIdx,cur:cur,playing:playing,route:route.length,legs:legs.length};}};
 })();
