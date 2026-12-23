@@ -957,6 +957,8 @@ var SRC = {
   exTicket: {name:'財經新聞｜琉球海炎祭 2027 售票新聞稿', url:'https://www.zaikei.co.jp/releases/3761486/'},
   cave: {name:'CAVE OKINAWA 官網', url:'https://www.cave.okinawa/'},
   caveP: {name:'うるまる｜CAVE OKINAWA', url:'https://uruma-ru.jp/member/caveokinawa/'},
+  shisaR: {name:'樂天 Travel｜GRAND HOTEL SHISA St.OKINAWA', url:'https://hotel.travel.rakuten.co.jp/hinfo/196752/'},
+  ciBoard: {name:'中華航空｜登機與轉機', url:'https://www.china-airlines.com/tw/zh/prepare-for-the-fly/information/boarding-requirements/boarding-and-transfer'},
   parco: {name:'GLTJP｜PARCO CITY', url:'https://www.gltjp.com/zh-hant/directory/item/16778/'},
   umikaji: {name:'るるぶ｜瀬長島ウミカジテラス', url:'https://rurubu.jp/andmore/spot/80085405'},
   sorahashi: {name:'GLTJP｜古宇利の駅 ソラハシ', url:'https://www.gltjp.com/ja/directory/item/18366/'},
@@ -1031,7 +1033,7 @@ var INFO = {
     {k:'回程', v:'4/20（二）CI133 中華航空 A321neo 經濟艙｜19:05 那霸 → 19:50 高雄小港', s:'ok', src:'flight'},
     {k:'行李', v:'托運 23kg＋手提 7kg', s:'ok', src:'flight'},
     {k:'票價', v:'一人 NT$9,931', s:'ok', src:'flight'},
-    {k:'提醒', v:'航班時間已異動過，以上為最新時間；國際線建議起飛前 2 小時到機場', s:'ok'}
+    {k:'提醒', v:'航班時間已異動過，以上為最新時間；華航規定起飛前至少 40 分鐘到登機門（19:05 起飛 → 18:25 前）', s:'ok', src:'ciBoard'}
   ],
   yinn: [
     {k:'狀態', v:'已訂 1 晚（4/15→4/16），總價 NT$9,011，可免費取消', s:'ok', src:'yinn'},
@@ -1088,8 +1090,8 @@ var INFO = {
     {k:'價格', v:'TWD 24,408（Genius 折扣後；不能取消；可能產生額外費用）', s:'ok', src:'shisa'},
     {k:'地址', v:'沖縄県浦添市勢理客（詳細地址看 Booking）', s:'ok', src:'shisa'},
     {k:'房型', v:'4 房別墅型；廚房（微波爐、烤麵包機）、浴缸、洗衣機', s:'ok', src:'shisa'},
-    {k:'停車', v:'免費停車；Vellfire 停不停得下待確認', s:'tbc', src:'shisa'},
-    {k:'入住／退房', v:'時間待確認（看訂房確認信）', s:'tbc'},
+    {k:'停車', v:'免費 2 個車位、不用預約；高度限制沒寫，Vellfire 停不停得下待確認', s:'ok', src:'shisaR'},
+    {k:'入住／退房', v:'15:00～24:00 入住｜10:00 前退房', s:'ok', src:'shisaR'},
     {k:'舊訂房', v:'Y\'s Inn、琉球の宿都已處理完', s:'ok'}
   ],
   seaside: [
@@ -1175,9 +1177,9 @@ var INFO = {
   ],
   akane: [
     {k:'地址', v:'那霸市久茂地3-9-13 三島ビル 2F（新時代、國際通附近）', s:'ok'},
-    {k:'營業時間／價格', v:'待確認', s:'tbc'},
+    {k:'營業時間', v:'到 18:00（使用者告知）；開門時間、價格待確認', s:'tbc'},
     {k:'預約', v:'2 個小孩浴衣租借＋著裝，要先預約', s:'tbc'},
-    {k:'歸還', v:'煙火約 20:30 散場，當天來不及還；要問能不能隔天還（4/18 晚上新時代、4/19 下午國際通都在附近）', s:'tbc'}
+    {k:'歸還', v:'營業到 18:00，煙火當天、4/18 晚上都來不及；最快 4/19 下午逛國際通時還，要先問店家能不能晚還', s:'tbc'}
   ],
   senaga: [
     {k:'營業時間', v:'ウミカジテラス 10:00～21:00（依店家），無休', s:'ok', src:'umikaji'},
@@ -1248,12 +1250,12 @@ var DAYS = [
    {t:'10:00', end:'12:00', place:'parco', mode:'car', est:15, title:'PARCO CITY＋3COINS+ 採買＋午餐', todo:'離飯店很近；買煙火要用的東西、逛 3COINS+，在館內吃午餐。', tags:['🛒 採買','🍴 午餐'], food:['parcoFood']},
    {t:'12:30', end:'14:00', place:'lodging', mode:'car', est:15, title:'回飯店：大人換衣服、簡易妝髮', todo:'大人都自備衣服，在飯店換、自己做簡易妝髮（預估 1.5 小時）。', fixed:true},
    {t:'14:20', end:'15:20', place:'akane', mode:'car', est:20, title:'茜 AKANE 小孩浴衣租借＋著裝', todo:'14:00 從飯店出發。2 個小孩租浴衣、穿好（預估 1 小時）。', tags:['💴 需預約','👘 和服體驗'], fixed:true,
-    notes:['店在那霸久茂地，會場在北邊的宜野灣，要往回開。','歸還時間待確認：散場後來不及，問能不能 4/18 或 4/19 再還。']},
+    notes:['店在那霸久茂地，會場在北邊的宜野灣，要往回開。','店家營業到 18:00，當天和 4/18 晚上都來不及還；最快 4/19 下午逛國際通時（18:00 前）還，要先問店家可不可以晚還。']},
    {t:'16:00', end:'20:30', place:'seaside', mode:'car', est:40, estNote:'煙火日會塞車', title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
     todo:'停車、入場、看煙火。Ex 席是指定區，不用急著搶位置。', tags:['🎫 Ex 席 ×8 已買','🅿️ 停車券','固定行程'],
     steps:['約 16:00 抵達、停車（15:00 已開場）','Ex 席是指定區的椅子，不用排隊搶位','逛出店區、拍照，到 Ex 區找我們的位置','19:00 煙火開演、約 1 小時','約 20:30 散場、回停車場'],
     alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。']},
-   {t:'21:30', end:'22:45', title:'宵夜（可選）', todo:'散場後回那霸久茂地吃宵夜，順便看能不能當晚還浴衣。散場塞車，到的時間大約 21:30～22:00。', choice:{key:'d17late', options:[{place:'shinjidai', mode:'car', est:40, label:'新時代 那霸久茂地（開到 2:00）'}]}, tags:['🌙 宵夜']},
+   {t:'21:30', end:'22:45', title:'宵夜（可選）', todo:'散場後回那霸久茂地吃宵夜。散場塞車，到的時間大約 21:30～22:00。', choice:{key:'d17late', options:[{place:'shinjidai', mode:'car', est:40, label:'新時代 那霸久茂地（開到 2:00）'}]}, tags:['🌙 宵夜']},
    {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上；有去吃宵夜約 23:00 回到', title:'回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
  ]},
  {date:'4/18', wake:'09:00', wd:'日', title:'恩納海岸一路往南＋美國村', color:'#B9DAA5', stops:[
@@ -1276,24 +1278,24 @@ var DAYS = [
    {t:'10:40', end:'13:40', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞＋午餐', todo:'玉泉洞鐘乳石洞＋王國村，園內吃午餐。', tags:['🎫 門票'],
     steps:['停免費停車場','玉泉洞（全長約 890 公尺）','王國村：紅型、琉球玻璃等體驗區','園內午餐','看表演或逛伴手禮'], food:['owFood']},
    {t:'14:20', end:'17:20', place:'kokusai', mode:'car', est:40, title:'國際通逛街', todo:'停附近收費停車場，逛國際通、平和通、市場本通。', tags:['🆓'],
-    steps:['停車（避開機械式車位）','步行逛國際通','逛平和通、市場本通'], notes:['有些海鮮攤傍晚會收，想買的可以先去市場看一下。']},
+    steps:['停車（避開機械式車位）','步行逛國際通','逛平和通、市場本通','18:00 前到茜 AKANE 還小孩浴衣（久茂地，要先跟店家說好）'], notes:['有些海鮮攤傍晚會收，想買的可以先去市場看一下。']},
    {t:'17:20', end:'18:00', place:'kokusai', mode:'walk', est:5, title:'牧志市場買海產', todo:'到第一牧志公設市場 1 樓買海鮮帶回去煮（帶保冷袋／買冰塊），再走回停車場。', tags:['🐟 買海鮮','🕘 開到 21:00']},
    {t:'18:30', end:'21:00', place:'lodging', mode:'car', est:30, title:'回飯店煮晚餐', todo:'用飯店廚房煮海鮮，吃到 9 點左右。', tags:['🍳 自己煮']}
  ]},
  {date:'4/20', wake:'08:00', wd:'二', title:'瀨長島＋伴手禮＋回程', color:'#E8D9F0', stops:[
    {t:'09:30', end:'09:30', place:'lodging', title:'退房、行李上車', todo:'8:00 起床，9:30 退房出發。'},
    {t:'10:10', end:'12:00', place:'senaga', mode:'car', est:40, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓'], food:['pancake']},
-   {t:'12:10', end:'16:00', place:'iias', mode:'car', est:10, title:'iias 沖繩豐崎 午餐＋伴手禮', todo:'館內吃午餐，一次買齊伴手禮；超市零食適合大量分送。離還車的店很近。', tags:['🛍️ 伴手禮','🍴 午餐']},
-   {t:'16:15', end:'16:30', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車，伴手禮裝箱。'},
-   {t:'17:00', end:'17:20', place:'rental', mode:'car', est:20, title:'還車（固定 17:00）', todo:'17:00 準時還車，搭接駁車去機場。', tags:['⏰ 固定'], fixed:true, big:true},
-   {t:'17:40', end:'19:05', place:'airport', mode:'shuttle', est:15, title:'那霸機場報到・回高雄', todo:'報到、登機。CI133 19:05 起飛，19:50 抵達高雄小港。', tags:['✈️ CI133'], fixed:true}
+   {t:'12:10', end:'15:30', place:'iias', mode:'car', est:10, title:'iias 沖繩豐崎 午餐＋伴手禮', todo:'館內吃午餐，一次買齊伴手禮；超市零食適合大量分送。離還車的店很近。', tags:['🛍️ 伴手禮','🍴 午餐']},
+   {t:'15:40', end:'16:00', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車，伴手禮裝箱。'},
+   {t:'16:30', end:'16:50', place:'rental', mode:'car', est:20, title:'提早還車（預約 17:00 前）', todo:'16:30 還車（比預約早 30 分，多留報到緩衝），搭接駁車去機場。', tags:['⏰ 17:00 前'], fixed:true, big:true, notes:['8 人＋行李、還車檢查、接駁都要時間；17:00 才還的話約 17:40 到機場，離登機門截止 18:25 只剩 45 分。']},
+   {t:'17:10', end:'19:05', place:'airport', mode:'shuttle', est:15, title:'那霸機場報到・回高雄', todo:'報到、登機。CI133 19:05 起飛，19:50 抵達高雄小港。', tags:['✈️ CI133'], fixed:true}
  ]}
 ];
 
 var POOL = {
   cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY（改到 4/17 早上）'],
   wish: ['CAVE OKINAWA 鐘乳洞（4/18 拿掉）','Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','首里城','燒肉店','壽喜燒店'],
-  todo: ['問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','海炎祭停車券（入場券已買，停車券另外買）','美麗海水族館門票（3 月底再買）','網路還沒買','預約茜 AKANE 小孩浴衣，問能不能隔天還','名護晚餐訂位']
+  todo: ['問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','海炎祭停車券（入場券已買，停車券另外買）','美麗海水族館門票（3 月底再買）','網路還沒買','預約茜 AKANE 小孩浴衣，問能不能 4/19 下午再還','名護晚餐訂位']
 };
 </script>
 <script>
@@ -1619,7 +1621,7 @@ function autoAlerts(it){
     if(d!=null && d>toMin(h.close)) out.push('預計離開 '+s.end+' 晚於關門 '+h.close+'。');
   }
   if(it.place==='seaside' && a!=null && a<toMin('14:30')) out.push('2026 年停車場 14:30 才開放。');
-  if(it.place==='rental' && dayIdx===DAYS.length-1) out.push('17:00 固定還車，16:00 前要開始加油、整理行李。');
+  if(it.place==='rental' && dayIdx===DAYS.length-1) out.push('預約 17:00 還車；排 16:30 提早還，15:30 就要離開 iias 去加油。');
   return out.concat(s.alerts||[]);
 }
 function openSheet(i){
