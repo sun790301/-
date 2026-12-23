@@ -938,6 +938,7 @@ var SRC = {
   hiroshi: {name:'琉球新報｜ヒロシ屋', url:'https://ryukyushimpo.jp/gourmet/entry-5400750.html'},
   shinjidai: {name:'琉球新報 PR TIMES｜新時代 那覇久茂地店開幕', url:'https://ryukyushimpo.jp/prtimes/entry-4025468.html'},
   union: {name:'トクバイ｜浦添・宜野灣 24 小時店家', url:'https://tokubai.co.jp/prefectures/47/areas/1076/opening_hour/all_day_long_opening'},
+  exTicket: {name:'財經新聞｜琉球海炎祭 2027 售票新聞稿', url:'https://www.zaikei.co.jp/releases/3761486/'},
   parco: {name:'GLTJP｜PARCO CITY', url:'https://www.gltjp.com/zh-hant/directory/item/16778/'},
   umikaji: {name:'るるぶ｜瀬長島ウミカジテラス', url:'https://rurubu.jp/andmore/spot/80085405'},
   sorahashi: {name:'GLTJP｜古宇利の駅 ソラハシ', url:'https://www.gltjp.com/ja/directory/item/18366/'},
@@ -1072,12 +1073,12 @@ var INFO = {
     {k:'取消', v:'訂好後記得取消 Y\'s Inn 和琉球の宿（兩家都可以免費取消）', s:'tbc'}
   ],
   seaside: [
-    {k:'2027 舉辦日', v:'使用者告知 4/17（六）；官方 2027 正式公告查詢時尚未發布', s:'tbc', src:'kaiensai'},
-    {k:'開場（參考 2026）', v:'15:00 開場', s:'tbc', src:'kaiensai'},
-    {k:'煙火時間（參考 2026）', v:'19:00 開始，約 1 小時', s:'tbc', src:'kaiensai'},
+    {k:'2027 舉辦日', v:'2027/4/17（六）第 24 屆，宜野灣海濱公園', s:'ok', src:'kaiensaiOfficial'},
+    {k:'開場', v:'15:00', s:'ok', src:'kaiensaiOfficial'},
+    {k:'開演（煙火）', v:'19:00 開始，約 1 小時', s:'ok', src:'kaiensaiOfficial'},
     {k:'🎫 入場券', v:'每區都要買票；0～6 歲自由區免費；2026 年早割 2/4、一般 2/21 開賣', s:'tbc', src:'kaiensai'},
     {k:'🅿️ 停車券', v:'另外購買（入場券不含停車）；2026 年 ¥4,900、14:30～21:00 可用；當天原則上不賣、會賣完', s:'tbc', src:'kaiensai'},
-    {k:'🎫 我們的票', v:'12/25 早鳥：SA 區自由席 ×8，一人 ¥10,000', s:'tbc'},
+    {k:'🎫 我們的票', v:'Ex 席（エキサイティング席）×8：指定區內的椅子座位，不用排隊搶位置；是否有座位號碼官方沒寫。早鳥 12/25 18:00（日本時間）開賣、先搶先贏', s:'tbc', src:'exTicket'},
     {k:'🅿️ 我們的停車券', v:'¥4,900，大家分攤', s:'tbc'},
     {k:'官網', v:'ryukyu-kaiensai.com', s:'ok', src:'kaiensaiOfficial'}
   ],
@@ -1141,7 +1142,7 @@ var INFO = {
     {k:'付款', v:'只收現金', s:'ok', src:'ecke'},
     {k:'走路', v:'同在勢理客，估計走路 10 分內（未實測）', s:'tbc'}
   ],
-  shinjidai: [{k:'營業時間', v:'16:00～隔天 2:00（2025 年開幕時資料）', s:'ok', src:'shinjidai'},{k:'地址', v:'那霸市久茂地3-12-4 2樓', s:'ok', src:'shinjidai'},{k:'電話', v:'098-963-8543', s:'ok', src:'shinjidai'},{k:'8 人訂位、小孩', v:'查不到；打電話或 HotPepper 確認', s:'tbc'},{k:'交通', v:'車先停回飯店，叫 2 台計程車（約 20 分），喝酒的人不用開車', s:'tbc'}],
+  shinjidai: [{k:'營業時間', v:'16:00～隔天 2:00（2025 年開幕時資料）', s:'ok', src:'shinjidai'},{k:'地址', v:'那霸市久茂地3-12-4 2樓', s:'ok', src:'shinjidai'},{k:'電話', v:'098-963-8543', s:'ok', src:'shinjidai'},{k:'8 人訂位、小孩', v:'查不到；打電話或 HotPepper 確認', s:'tbc'},{k:'停車', v:'店家沒寫停車場；停附近平面投幣停車場（避開機械式，Vellfire 停不進）', s:'tbc'}],
   unionIsa: [{k:'營業時間', v:'24 小時', s:'ok', src:'union'},{k:'位置', v:'宜野灣伊佐，往海濱公園的路上', s:'ok', src:'union'}],
   hamby: [{k:'類型', v:'大型購物中心（超市、藥妝），離美國村開車約 5 分', s:'ok'},{k:'營業時間', v:'待確認', s:'tbc'}],
   lawsonKitamae: [{k:'位置', v:'北谷北前，美國村附近', s:'ok'},{k:'為什麼收藏', v:'待確認', s:'tbc'}],
@@ -1212,14 +1213,14 @@ var DAYS = [
    {t:'21:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
  ]},
  {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
-   {t:'10:00', end:'10:00', place:'lodging', title:'從飯店出發', todo:'帶好門票、停車券、浴衣配件。', fixed:true},
-   {t:'10:30', end:'12:30', pending:'宜野灣或北谷・店家待選・需預約', title:'浴衣／和服妝髮', todo:'選定店家後加入路線。', tags:['💴 需預約'], fixed:true},
-   {t:'12:30', end:'13:30', pending:'待選', title:'午餐', todo:'妝髮店附近。', food:['hamasushi'], fixed:true},
-   {t:'14:00', end:'14:20', title:'買水、零食（可選）', todo:'進場前補給。', choice:{key:'d17isa', options:[{place:'unionIsa', mode:'car', est:10, label:'Union 伊佐店（超市，24 小時）'},{place:'lawsonIsa', mode:'car', est:10, label:'LAWSON 宜野灣伊佐'}]}},
-   {t:'14:30', end:'20:30', place:'seaside', mode:'car', est:15, title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
-    todo:'停車、入場、找位置、看煙火。', tags:['🎫 SA 區 ×8','🅿️ 停車券','固定行程'],
-    steps:['約 14:30 抵達、停車（2026 年停車場 14:30 開放）','約 15:00 入場（2026 年官方開場 15:00）','逛攤位、拍照、找位置','煙火：參考 2026 年 19:00 開始、約 1 小時（2027 待公告）','約 20:30 散場、回停車場'],
-    alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。','2027 年舉辦日與時間請以官網公告為準。']},
+   {t:'09:45', end:'09:45', place:'lodging', title:'從飯店出發', todo:'早上先去附近採買。'},
+   {t:'10:00', end:'12:00', place:'parco', mode:'car', est:15, title:'PARCO CITY＋3COINS+ 採買＋午餐', todo:'離飯店很近；買煙火要用的東西、逛 3COINS+，在館內吃午餐。', tags:['🛒 採買','🍴 午餐'], food:['parcoFood']},
+   {t:'12:30', end:'14:00', place:'lodging', mode:'car', est:15, title:'回飯店：大人換衣服、簡易妝髮', todo:'大人都自備衣服，在飯店換、自己做簡易妝髮（預估 1.5 小時）。', fixed:true},
+   {t:'14:30', end:'15:30', pending:'宜野灣或北谷・店家待選・需預約', title:'小孩浴衣租借＋著裝', todo:'2 個小孩租浴衣、穿好（預估 1 小時）。選定店家後加入路線。', tags:['💴 需預約'], fixed:true},
+   {t:'16:00', end:'20:30', place:'seaside', mode:'car', est:20, title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
+    todo:'停車、入場、看煙火。Ex 席是指定區，不用急著搶位置。', tags:['🎫 Ex 席 ×8','🅿️ 停車券','固定行程'],
+    steps:['約 16:00 抵達、停車（15:00 已開場）','Ex 席是指定區的椅子，不用排隊搶位','逛出店區、拍照，到 Ex 區找我們的位置','19:00 煙火開演、約 1 小時','約 20:30 散場、回停車場'],
+    alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。']},
    {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上', title:'散場回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
  ]},
  {date:'4/18', wd:'日', title:'恩納海岸＋美國村', color:'#B9DAA5', stops:[
@@ -1230,9 +1231,9 @@ var DAYS = [
    {t:'15:15', end:'15:45', title:'順路逛（可選）', todo:'美國村旁邊，二選一。', choice:{key:'d18chatan', options:[{place:'hamby', mode:'car', est:40, label:'San-A Hamby Town'},{place:'lawsonKitamae', mode:'car', est:40, label:'LAWSON 北谷北前'}]}},
    {t:'15:50', end:'19:00', place:'av', mode:'car', est:10, title:'美國村', todo:'散步拍照、看夕陽（日落約 18:50），19:00 離開。', tags:['🆓'],
     steps:['停車','散步、拍照（摩天輪、彩色街區）','到海邊步道看夕陽，預計日落約 18:50（行程預估）','19:00 離開'], food:['avDinner'], notes:['備案：新時代沒訂到，就直接在美國村吃晚餐。']},
-   {t:'19:25', end:'19:35', place:'lodging', mode:'car', est:25, title:'車停回飯店', todo:'叫 2 台計程車。'},
-   {t:'20:00', end:'21:30', place:'shinjidai', mode:'taxi', est:20, title:'晚餐：新時代 那霸久茂地', todo:'居酒屋晚餐，喝酒不用開車。8 人要先訂位。', tags:['🍻 居酒屋','🚕 計程車 2 台']},
-   {t:'21:55', end:'', place:'lodging', mode:'taxi', est:20, title:'搭計程車回飯店', todo:'早點休息。'}
+   {t:'19:35', end:'21:15', place:'shinjidai', mode:'car', est:35, title:'晚餐：新時代 那霸久茂地', todo:'居酒屋晚餐，指定一位不喝酒的人開車。8 人要先訂位。', tags:['🍻 居酒屋','🚙 指定駕駛'],
+    notes:['停附近的平面投幣停車場，Vellfire 避開機械式車位。']},
+   {t:'21:40', end:'', place:'lodging', mode:'car', est:20, title:'回飯店', todo:'早點休息。'}
  ]},
  {date:'4/19', wd:'一', title:'那霸＋買海鮮', color:'#A8D3E6', stops:[
    {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'一早出發吃早餐。'},
@@ -1242,9 +1243,7 @@ var DAYS = [
    {t:'10:25', end:'14:30', place:'kokusai', mode:'car', est:15, title:'國際通＋午餐＋牧志市場買海鮮', todo:'停附近收費停車場，逛國際通、吃午餐，最後到第一牧志公設市場買海鮮帶回去煮。', tags:['🆓','🐟 買海鮮'],
     steps:['停車（避開機械式車位）','步行逛國際通','午餐（店家待選）','逛平和通、市場本通','最後進牧志公設市場 1 樓買海鮮（帶保冷袋／買冰塊）','走回停車場'],
     notes:['也可以改去泊いゆまち（漁港直營，6:00～18:00，在回飯店的路上；早上魚比較多）。']},
-   {t:'15:00', end:'15:20', place:'lodging', mode:'car', est:20, title:'回飯店放海鮮', todo:'海鮮先放冰箱。'},
-   {t:'15:35', end:'17:30', title:'PARCO CITY＋3COINS+（可選）', todo:'離飯店很近，煮飯前去逛。', choice:{key:'d19parco', options:[{place:'parco', mode:'car', est:15, label:'PARCO CITY＋3COINS+plus'}]}, food:['parcoFood']},
-   {t:'17:45', end:'', place:'lodging', mode:'car', est:15, title:'煮晚餐', todo:'用飯店廚房煮海鮮當晚餐。', tags:['🍳 自己煮']}
+   {t:'15:00', end:'', place:'lodging', mode:'car', est:20, title:'回飯店、煮晚餐', todo:'海鮮先放冰箱，休息一下再用飯店廚房煮晚餐。', tags:['🍳 自己煮']}
  ]},
  {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
    {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
@@ -1260,9 +1259,9 @@ var DAYS = [
 ];
 
 var POOL = {
-  cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY'],
+  cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY（改到 4/17 早上）'],
   wish: ['Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','首里城','燒肉店','壽喜燒店'],
-  todo: ['GRAND HOTEL SHISA 按下完成訂房','取消 Y\'s Inn、琉球の宿（免費取消）','問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','12/25 海炎祭早鳥：SA 區自由席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','預約浴衣妝髮（中部的店）','名護晚餐訂位']
+  todo: ['GRAND HOTEL SHISA 按下完成訂房','取消 Y\'s Inn、琉球の宿（免費取消）','問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','12/25 18:00（日本時間）搶海炎祭早鳥：Ex 席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','預約浴衣妝髮（中部的店）','名護晚餐訂位']
 };
 </script>
 <script>
