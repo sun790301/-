@@ -933,6 +933,7 @@ var SRC = {
   makishi: {name:'るるぶ｜第一牧志公設市場', url:'https://rurubu.jp/andmore/spot/80042438'},
   naminoue: {name:'るるぶ｜波上宮', url:'https://rurubu.jp/andmore/spot/80042428'},
   makishiG: {name:'GLTJP｜第一牧志公設市場', url:'https://www.gltjp.com/en/directory/item/13361/'},
+  iias: {name:'GLTJP｜iias 沖繩豐崎', url:'https://www.gltjp.com/en/directory/item/17446'},
   parco: {name:'GLTJP｜PARCO CITY', url:'https://www.gltjp.com/zh-hant/directory/item/16778/'},
   umikaji: {name:'るるぶ｜瀬長島ウミカジテラス', url:'https://rurubu.jp/andmore/spot/80085405'},
   sorahashi: {name:'GLTJP｜古宇利の駅 ソラハシ', url:'https://www.gltjp.com/ja/directory/item/18366/'},
@@ -987,6 +988,7 @@ var PLACES = {
   kouri:     {name:'古宇利大橋＋古宇利海灘', jp:'古宇利ビーチ', lat:26.6948, lng:128.0178},
   yanbaru:   {name:'やんばる家 豬排（候選）', jp:'沖縄やんばる家', lat:26.5917, lng:127.9773, approx:true},
   okiworld:  {name:'沖繩世界／玉泉洞', jp:'おきなわワールド', lat:26.1405, lng:127.7476},
+  iias:      {name:'iias 沖繩豐崎（買伴手禮）', jp:'イーアス沖縄豊崎 豊見城市豊崎3-35', lat:26.1590, lng:127.6560, approx:true},
   senaga:    {name:'瀨長島', jp:'瀬長島ウミカジテラス', lat:26.1757, lng:127.6416}
 };
 
@@ -1115,6 +1117,12 @@ var INFO = {
     {k:'門票', v:'大人（15 歲以上）¥2,000｜小孩（4～14 歲）¥1,000（是否含王國村待確認）', s:'ok', src:'okiworld'},
     {k:'停車', v:'免費，約 400 台', s:'ok', src:'okiworld'}
   ],
+  iias: [
+    {k:'營業時間', v:'商店 10:00～21:00｜超市 9:00～22:00｜餐廳 11:00～23:00｜全年無休', s:'ok', src:'iias'},
+    {k:'伴手禮', v:'館內有沖繩伴手禮與特產；超市可以買黑糖等便宜零食，適合大量分送', s:'ok', src:'iias'},
+    {k:'停車', v:'有立體停車場；車位數、是否免費待確認', s:'tbc', src:'iias'},
+    {k:'距離', v:'離那霸機場約 20 分；離沖縄租車那霸機場店開車約 10 分（行程預估）', s:'tbc'}
+  ],
   senaga: [
     {k:'營業時間', v:'ウミカジテラス 10:00～21:00（依店家），無休', s:'ok', src:'umikaji'},
     {k:'停車', v:'約 600 台', s:'ok', src:'umikaji'}
@@ -1205,11 +1213,12 @@ var DAYS = [
  ]},
  {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
    {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
-   {t:'09:10', end:'13:00', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
+   {t:'09:10', end:'12:00', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
     steps:['停免費停車場','玉泉洞（全長約 890 公尺）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood'], alerts:['9:00 開門，到的時候剛好開。']},
-   {t:'13:00', end:'14:00', pending:'待選', title:'南部午餐', todo:'店家待選。', food:['hamabe','owFood']},
-   {t:'14:30', end:'15:15', place:'senaga', mode:'car', est:35, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓','時間夠才去'], skip:true, food:['pancake']},
-   {t:'16:00', end:'16:20', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車。'},
+   {t:'12:00', end:'13:00', pending:'待選', title:'南部午餐', todo:'店家待選；也可以直接到 iias 吃。', food:['hamabe','owFood']},
+   {t:'13:30', end:'15:40', place:'iias', mode:'car', est:30, title:'iias 沖繩豐崎 買伴手禮', todo:'一次買齊伴手禮；超市零食適合大量分送。離還車的店很近。', tags:['🛍️ 伴手禮','🅿️ 停車場']},
+   {t:'15:50', end:'16:25', place:'senaga', mode:'car', est:10, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓','時間夠才去'], skip:true, food:['pancake']},
+   {t:'16:30', end:'16:45', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車，伴手禮裝箱。'},
    {t:'17:00', end:'17:20', place:'rental', mode:'car', est:20, title:'還車（固定 17:00）', todo:'17:00 準時還車，搭接駁車去機場。', tags:['⏰ 固定'], fixed:true, big:true},
    {t:'17:40', end:'19:05', place:'airport', mode:'shuttle', est:15, title:'那霸機場報到・回高雄', todo:'報到、登機。CI133 19:05 起飛，19:50 抵達高雄小港。', tags:['✈️ CI133'], fixed:true}
  ]}
