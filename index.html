@@ -1247,14 +1247,13 @@ var DAYS = [
     alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。']},
    {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上', title:'散場回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
  ]},
- {date:'4/18', wake:'08:00', wd:'日', title:'恩納海岸＋美國村', color:'#B9DAA5', stops:[
-   {t:'09:00', end:'09:00', place:'lodging', title:'出發', todo:'煙火隔天，9:00 出發。'},
-   {t:'09:40', end:'10:40', place:'cave', mode:'car', est:40, title:'CAVE OKINAWA 鐘乳洞', todo:'鐘乳洞探險（你收藏的那個，不是玉泉洞）。4/19 已經有玉泉洞，覺得重複可以跳過。', tags:['🎫 大人 ¥1,200／小孩 ¥600','🅿️ 約 50 台','可跳過'], skip:true},
-   {t:'11:00', end:'12:00', place:'maeda', mode:'car', est:20, title:'真榮田岬', todo:'看青之洞窟一帶的海、玩水、拍照。', tags:['🅿️ 每小時 ¥100']},
-   {t:'12:10', end:'13:20', pending:'待選', title:'恩納附近午餐', todo:'店家待選。', food:['nakamura']},
-   {t:'13:40', end:'14:30', place:'manzamo', mode:'car', est:20, title:'萬座毛', todo:'走步道看象鼻岩。', tags:['🎫 大人 ¥100']},
-   {t:'15:15', end:'15:45', title:'順路逛（可選）', todo:'美國村旁邊，二選一。', choice:{key:'d18chatan', options:[{place:'hamby', mode:'car', est:40, label:'San-A Hamby Town'},{place:'lawsonKitamae', mode:'car', est:40, label:'LAWSON 北谷北前'}]}},
-   {t:'15:50', end:'19:00', place:'av', mode:'car', est:10, title:'美國村', todo:'散步拍照、看夕陽（日落約 18:50），19:00 離開。', tags:['🆓'],
+ {date:'4/18', wake:'09:00', wd:'日', title:'恩納海岸一路往南＋美國村', color:'#B9DAA5', stops:[
+   {t:'10:00', end:'10:00', place:'lodging', title:'飯店出發', todo:'9:00 起床，10:00 出發，先開到最北的萬座毛，再沿海岸往南玩回來。'},
+   {t:'11:00', end:'11:50', place:'manzamo', mode:'car', est:60, title:'萬座毛', todo:'走步道看象鼻岩。', tags:['🎫 大人 ¥100']},
+   {t:'12:00', end:'13:00', pending:'待選', title:'恩納午餐', todo:'店家待選。', food:['nakamura']},
+   {t:'13:20', end:'14:20', place:'maeda', mode:'car', est:20, title:'真榮田岬', todo:'看青之洞窟一帶的海、玩水、拍照。', tags:['🅿️ 每小時 ¥100']},
+   {t:'15:00', end:'15:30', title:'順路逛（可選）', todo:'美國村旁邊，二選一；選了就晚 30 分到美國村。', choice:{key:'d18chatan', options:[{place:'hamby', mode:'car', est:40, label:'San-A Hamby Town'},{place:'lawsonKitamae', mode:'car', est:40, label:'LAWSON 北谷北前'}]}},
+   {t:'15:00', end:'19:00', place:'av', mode:'car', est:40, title:'美國村', todo:'逛街、散步拍照、看夕陽（日落約 18:50），19:00 離開。', tags:['🆓'],
     steps:['停車','散步、拍照（摩天輪、彩色街區）','到海邊步道看夕陽，預計日落約 18:50（行程預估）','19:00 離開'], food:['avDinner'], notes:['備案：新時代沒訂到，就直接在美國村吃晚餐。']},
    {t:'19:35', end:'21:15', place:'shinjidai', mode:'car', est:35, title:'晚餐：新時代 那霸久茂地', todo:'居酒屋晚餐，指定一位不喝酒的人開車。8 人要先訂位。', tags:['🍻 居酒屋','🚙 指定駕駛'],
     notes:['停附近的平面投幣停車場，Vellfire 避開機械式車位。']},
@@ -1285,7 +1284,7 @@ var DAYS = [
 
 var POOL = {
   cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY（改到 4/17 早上）'],
-  wish: ['Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','首里城','燒肉店','壽喜燒店'],
+  wish: ['CAVE OKINAWA 鐘乳洞（4/18 拿掉）','Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','首里城','燒肉店','壽喜燒店'],
   todo: ['GRAND HOTEL SHISA 按下完成訂房','取消 Y\'s Inn、琉球の宿（免費取消）','問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','12/25 18:00（日本時間）搶海炎祭早鳥：Ex 席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','預約浴衣妝髮（中部的店）','名護晚餐訂位']
 };
 </script>
