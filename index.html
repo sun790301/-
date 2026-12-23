@@ -934,6 +934,8 @@ var SRC = {
   naminoue: {name:'るるぶ｜波上宮', url:'https://rurubu.jp/andmore/spot/80042428'},
   makishiG: {name:'GLTJP｜第一牧志公設市場', url:'https://www.gltjp.com/en/directory/item/13361/'},
   iias: {name:'GLTJP｜iias 沖繩豐崎', url:'https://www.gltjp.com/en/directory/item/17446'},
+  ecke: {name:'Lemon8｜COFFEE STAND Ecke', url:'https://www.lemon8-app.com/@okinawa_gurmet_news/7477169154525659703'},
+  hiroshi: {name:'琉球新報｜ヒロシ屋', url:'https://ryukyushimpo.jp/gourmet/entry-5400750.html'},
   parco: {name:'GLTJP｜PARCO CITY', url:'https://www.gltjp.com/zh-hant/directory/item/16778/'},
   umikaji: {name:'るるぶ｜瀬長島ウミカジテラス', url:'https://rurubu.jp/andmore/spot/80085405'},
   sorahashi: {name:'GLTJP｜古宇利の駅 ソラハシ', url:'https://www.gltjp.com/ja/directory/item/18366/'},
@@ -989,6 +991,7 @@ var PLACES = {
   yanbaru:   {name:'やんばる家 豬排（候選）', jp:'沖縄やんばる家', lat:26.5917, lng:127.9773, approx:true},
   okiworld:  {name:'沖繩世界／玉泉洞', jp:'おきなわワールド', lat:26.1405, lng:127.7476},
   iias:      {name:'iias 沖繩豐崎（買伴手禮）', jp:'イーアス沖縄豊崎 豊見城市豊崎3-35', lat:26.1590, lng:127.6560, approx:true},
+  ecke:      {name:'COFFEE STAND Ecke（早餐）', jp:'COFFEE STAND Ecke 浦添市勢理客2-19-14', lat:26.2490, lng:127.7050, approx:true},
   senaga:    {name:'瀨長島', jp:'瀬長島ウミカジテラス', lat:26.1757, lng:127.6416}
 };
 
@@ -1123,6 +1126,12 @@ var INFO = {
     {k:'停車', v:'有立體停車場；車位數、是否免費待確認', s:'tbc', src:'iias'},
     {k:'距離', v:'離那霸機場約 20 分；離沖縄租車那霸機場店開車約 10 分（行程預估）', s:'tbc'}
   ],
+  ecke: [
+    {k:'營業時間', v:'7:00～18:00，不定休', s:'ok', src:'ecke'},
+    {k:'座位', v:'長椅約 10 位＋吧台 2 位；8 人可能坐不下，可外帶', s:'ok', src:'ecke'},
+    {k:'付款', v:'只收現金', s:'ok', src:'ecke'},
+    {k:'走路', v:'同在勢理客，估計走路 10 分內（未實測）', s:'tbc'}
+  ],
   senaga: [
     {k:'營業時間', v:'ウミカジテラス 10:00～21:00（依店家），無休', s:'ok', src:'umikaji'},
     {k:'停車', v:'約 600 台', s:'ok', src:'umikaji'}
@@ -1147,6 +1156,8 @@ var FOOD = {
   tsudoF:    {name:'通堂拉麵 小祿本店', dish:'男味（豚骨）／女味（雞湯）拉麵', from:'從 Y\'s Inn 步行幾分鐘', hours:'11:00～0:30（0:00 L.O.）', s:'ok', q:'通堂 小禄本店'},
   aeonF:     {name:'AEON 那霸店 美食街／超市', dish:'先買點小東西給小孩墊胃', from:'AEON 館內', hours:'超市到 23:00', s:'ok', q:'イオン那覇店'},
   furinF:    {name:'風林火山', dish:'高湯茶泡飯套餐（鮭魚／梅子／明太子）', from:'久米，波上宮開車約 5 分', hours:'7:00～14:00（L.O. 13:30）', s:'ok', q:'風林火山 那覇 久米'},
+  eckeF:     {name:'COFFEE STAND Ecke', dish:'咖啡、早餐輕食（只收現金）', from:'勢理客2丁目，走路估計 10 分內', hours:'7:00～18:00，不定休', s:'ok', q:'COFFEE STAND Ecke 浦添'},
+  hiroshiF:  {name:'ヒロシ屋 麵包店', dish:'麵包外帶（週日休，平日據說 24 小時）', from:'內間1丁目，走路估計 15 分左右（未實測）', hours:'週日公休', s:'tbc', q:'ヒロシ屋 浦添 内間'},
   pancake:   {name:'幸せのパンケーキ 瀨長島店', dish:'舒芙蕾鬆餅（你的候選清單）', from:'ウミカジテラス內', hours:'待確認', s:'tbc', q:'幸せのパンケーキ ウミカジテラス'}
 };
 
@@ -1169,18 +1180,21 @@ var DAYS = [
    {t:'20:00', end:'21:00', pending:'飯店附近・待選', title:'晚餐', todo:'飯店附近吃，或先買便利商店／超市當晚餐。', food:[]}
  ]},
  {date:'4/16', wd:'五', title:'取車＋美麗海', color:'#F6D27A', stops:[
-   {t:'09:15', end:'09:15', place:'lodging', title:'出發去取車', todo:'搭計程車或租車公司接送去那霸機場店。', tags:['🚐 待確認接送'], notes:['先問沖縄租車：浦添勢理客在不在「指定飯店接駁」範圍內。']},
-   {t:'10:00', end:'10:30', place:'rental', mode:'taxi', est:30, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true, notes:['取車後直接走高速公路往北。']},
-   {t:'12:10', end:'12:20', place:'expoP7', mode:'car', est:100, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。路上可以在休息區或便利商店買點東西墊胃。', tags:['🅿️ 免費']},
-   {t:'12:25', end:'16:30', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'下午場次剛好接得上，照時間走。', tags:['🎫 水族館門票'],
-    steps:['12:40 前往海豚劇場、找座位','13:00～13:20 海豚秀（免費）','13:30～14:20 園區內午餐','14:20～14:50 水族館前半段','15:00 黑潮之海給餌解說（含鯨鯊）','15:20～16:20 其他展區、紀念品','16:30 回停車場'],
-    food:['oceanBlue','inoh'], alerts:['15:00 也有一場海豚秀，跟鯨鯊解說同時，選一個；17:00 還有最後一場。']},
-   {t:'16:35', end:'16:40', place:'expoP7', mode:'walk', est:5, title:'回停車場', todo:'時間夠就開去古宇利島，累了直接去吃晚餐。'},
-   {t:'17:10', end:'18:15', place:'kouri', mode:'car', est:30, title:'古宇利大橋＋古宇利海灘', todo:'過橋、海灘散步拍照。', tags:['🆓','時間夠才去'], skip:true,
-    steps:['開車過古宇利大橋','停海灘附近停車場','古宇利海灘散步、拍大橋'], food:['sorahashi']},
-   {t:'18:45', end:'20:00', title:'名護附近晚餐', todo:'候選：やんばる家豬排（需訂位）。選定後加入路線。',
+   {t:'08:00', end:'08:00', place:'lodging', title:'走路去吃早餐', todo:'大家一起走路去吃早餐。'},
+   {t:'08:10', end:'09:00', place:'ecke', mode:'walk', est:10, title:'早餐：COFFEE STAND Ecke', todo:'座位不多（約 12 位），坐不下就外帶。只收現金。', tags:['☕ 7:00 開','💴 現金'], food:['eckeF','hiroshiF'],
+    notes:['備案：ヒロシ屋麵包店（內間，週日休）買麵包外帶。']},
+   {t:'09:15', end:'09:15', place:'lodging', mode:'walk', est:10, title:'回飯店・派人去取車', todo:'1～2 人搭計程車去取車，其他人在飯店整理、等車。', tags:['🚕 取車小隊'], notes:['先問沖縄租車：浦添勢理客在不在「指定飯店接駁」範圍內。']},
+   {t:'10:00', end:'10:30', place:'rental', mode:'taxi', est:30, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅。', tags:['🚙 Vellfire'], fixed:true},
+   {t:'10:55', end:'11:05', place:'lodging', mode:'car', est:25, title:'回飯店接大家', todo:'全員上車，往北出發。'},
+   {t:'12:45', end:'12:50', place:'expoP7', mode:'car', est:100, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。路上在休息區或便利商店買點東西墊胃。', tags:['🅿️ 免費']},
+   {t:'12:55', end:'17:20', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'13:00 海豚秀趕不上，改看 15:00 鯨鯊解說＋17:00 海豚秀。', tags:['🎫 水族館門票'],
+    steps:['13:00～13:45 園區內午餐','13:45～14:50 水族館前半段','15:00 黑潮之海給餌解說（含鯨鯊）','15:20～16:40 其他展區、紀念品','16:40 走去海豚劇場找座位','17:00～17:20 海豚秀（當天最後一場，免費）'],
+    food:['oceanBlue','inoh'], alerts:['最後入館 17:30，閉館 18:30。','如果 12:50 前就到，可以衝 13:00 的海豚秀。']},
+   {t:'17:25', end:'17:30', place:'expoP7', mode:'walk', est:5, title:'回停車場', todo:'時間夠就開去古宇利島，累了直接去吃晚餐。'},
+   {t:'18:00', end:'18:45', place:'kouri', mode:'car', est:30, title:'古宇利大橋（看夕陽）', todo:'過橋、海灘拍夕陽（日落約 18:50）。', tags:['🆓','時間夠才去'], skip:true, food:['sorahashi']},
+   {t:'19:15', end:'20:30', title:'名護附近晚餐', todo:'候選：やんばる家豬排（需訂位）。選定後加入路線。',
     choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
-   {t:'21:15', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
+   {t:'21:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
  ]},
  {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
    {t:'10:00', end:'10:00', place:'lodging', title:'從飯店出發', todo:'帶好門票、停車券、浴衣配件。', fixed:true},
