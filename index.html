@@ -780,6 +780,17 @@ main{max-width:1100px;margin:0 auto;padding:16px 14px 120px;display:grid;gap:22p
 .todo{margin:0;padding-left:1.3em;font-size:14.5px}
 .todo li+li{margin-top:3px}
 .src{font-size:12.5px;color:var(--ink-soft);margin:0;padding-left:1.2em}
+.tblwrap{max-width:1100px;margin:0 auto;padding:0 14px 120px}
+.tbl-note{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+.tday{border:var(--line) solid var(--ink);border-radius:var(--r-lg);background:var(--paper);margin:0 0 14px;overflow:hidden}
+.tday h3{margin:0;padding:8px 12px;font-weight:400;font-size:16px;border-bottom:var(--line) solid var(--ink)}
+.tday h3 small{font-size:13px;margin-left:8px}
+.tday table{width:100%;border-collapse:collapse;font-size:13.5px}
+.tday th,.tday td{padding:6px 8px;text-align:left;vertical-align:top;border-bottom:1.5px dashed #cfc8bd}
+.tday th{font-weight:400;color:var(--ink-soft);font-size:12.5px}
+.tday tr:last-child td{border-bottom:0}
+.tday td.t{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tday td.opt{color:var(--ink-soft)}
 footer{text-align:center;font-size:12.5px;color:var(--ink-soft);padding:0 16px 40px}
 
 /* Bottom sheet */
@@ -886,6 +897,11 @@ details[open] summary::after{content:"－"}
     </div>
   </aside>
 </main>
+<section class="tblwrap" id="tableView">
+  <h2 class="sec-title"><span class="dot" style="background:var(--yellow)"></span>全程表格行程表</h2>
+  <p class="tbl-note">時間、車程、停留都是行程預估。「可選」要在上面時間軸點選後才會排進路線；「可跳過」已排入，可以關掉。</p>
+  <div id="tblDays"></div>
+</section>
 <footer>めんそーれ！祝旅途愉快</footer>
 
 <section class="sheet" id="sheet" aria-live="polite" aria-label="站點資訊">
@@ -1128,7 +1144,7 @@ var INFO = {
     {k:'訂位', v:'需要提前訂位', s:'tbc'}
   ],
   okiworld: [
-        {k:'營業時間', v:'9:00～17:30（最終受付 16:00）', s:'ok', src:'okiworld'},
+        {k:'營業時間', v:'9:00～17:30（最後入場 16:00）；4/19 預計 13:20 到', s:'ok', src:'okiworld'},
     {k:'門票', v:'大人（15 歲以上）¥2,000｜小孩（4～14 歲）¥1,000（是否含王國村待確認）', s:'ok', src:'okiworld'},
     {k:'停車', v:'免費，約 400 台', s:'ok', src:'okiworld'}
   ],
@@ -1203,7 +1219,7 @@ var DAYS = [
     notes:['入住時間待確認。']},
    {t:'20:00', end:'21:00', pending:'飯店附近・待選', title:'晚餐', todo:'沒有車，飯店附近吃或買便利商店／超市。', food:[]}
  ]},
- {date:'4/16', wd:'五', title:'取車＋美麗海', color:'#F6D27A', stops:[
+ {date:'4/16', wake:'07:15', wd:'五', title:'取車＋美麗海', color:'#F6D27A', stops:[
    {t:'08:00', end:'08:00', place:'lodging', title:'走路去吃早餐', todo:'大家一起走路去吃早餐。'},
    {t:'08:10', end:'09:00', place:'ecke', mode:'walk', est:10, title:'早餐：COFFEE STAND Ecke', todo:'座位不多（約 12 位），坐不下就外帶。只收現金。', tags:['☕ 7:00 開','💴 現金'], food:['eckeF','hiroshiF'],
     notes:['備案：ヒロシ屋麵包店（內間，週日休）買麵包外帶。']},
@@ -1220,7 +1236,7 @@ var DAYS = [
     choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
    {t:'21:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
  ]},
- {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
+ {date:'4/17', wake:'08:30', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
    {t:'09:45', end:'09:45', place:'lodging', title:'從飯店出發', todo:'早上先去附近採買。'},
    {t:'10:00', end:'12:00', place:'parco', mode:'car', est:15, title:'PARCO CITY＋3COINS+ 採買＋午餐', todo:'離飯店很近；買煙火要用的東西、逛 3COINS+，在館內吃午餐。', tags:['🛒 採買','🍴 午餐'], food:['parcoFood']},
    {t:'12:30', end:'14:00', place:'lodging', mode:'car', est:15, title:'回飯店：大人換衣服、簡易妝髮', todo:'大人都自備衣服，在飯店換、自己做簡易妝髮（預估 1.5 小時）。', fixed:true},
@@ -1231,9 +1247,9 @@ var DAYS = [
     alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。']},
    {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上', title:'散場回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
  ]},
- {date:'4/18', wd:'日', title:'恩納海岸＋美國村', color:'#B9DAA5', stops:[
+ {date:'4/18', wake:'08:00', wd:'日', title:'恩納海岸＋美國村', color:'#B9DAA5', stops:[
    {t:'09:00', end:'09:00', place:'lodging', title:'出發', todo:'煙火隔天，9:00 出發。'},
-   {t:'09:40', end:'10:40', place:'cave', mode:'car', est:40, title:'CAVE OKINAWA 鐘乳洞', todo:'鐘乳洞探險（你收藏的那個，不是玉泉洞）。', tags:['🎫 大人 ¥1,200／小孩 ¥600','🅿️ 約 50 台']},
+   {t:'09:40', end:'10:40', place:'cave', mode:'car', est:40, title:'CAVE OKINAWA 鐘乳洞', todo:'鐘乳洞探險（你收藏的那個，不是玉泉洞）。4/19 已經有玉泉洞，覺得重複可以跳過。', tags:['🎫 大人 ¥1,200／小孩 ¥600','🅿️ 約 50 台','可跳過'], skip:true},
    {t:'11:00', end:'12:00', place:'maeda', mode:'car', est:20, title:'真榮田岬', todo:'看青之洞窟一帶的海、玩水、拍照。', tags:['🅿️ 每小時 ¥100']},
    {t:'12:10', end:'13:20', pending:'待選', title:'恩納附近午餐', todo:'店家待選。', food:['nakamura']},
    {t:'13:40', end:'14:30', place:'manzamo', mode:'car', est:20, title:'萬座毛', todo:'走步道看象鼻岩。', tags:['🎫 大人 ¥100']},
@@ -1244,24 +1260,24 @@ var DAYS = [
     notes:['停附近的平面投幣停車場，Vellfire 避開機械式車位。']},
    {t:'21:40', end:'', place:'lodging', mode:'car', est:20, title:'回飯店', todo:'早點休息。'}
  ]},
- {date:'4/19', wd:'一', title:'那霸＋買海鮮', color:'#A8D3E6', stops:[
-   {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'一早出發吃早餐。'},
+ {date:'4/19', wake:'07:00', wd:'一', title:'那霸＋沖繩世界', color:'#A8D3E6', stops:[
+   {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'7:00 起床，8:00 出發吃早餐。'},
    {t:'08:20', end:'09:10', place:'furin', mode:'car', est:20, title:'風林火山 早餐', todo:'吃高湯茶泡飯。店裡只有吧台座位，8 人可能要分批坐。', tags:['🍚 7:00～14:00','🅿️ 附近投幣停車'], food:['furinF']},
-   {t:'09:20', end:'10:10', place:'naminoue', mode:'car', est:5, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
+   {t:'09:20', end:'10:00', place:'naminoue', mode:'car', est:5, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
     steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海','走回停車場']},
-   {t:'10:25', end:'14:30', place:'kokusai', mode:'car', est:15, title:'國際通＋午餐＋牧志市場買海鮮', todo:'停附近收費停車場，逛國際通、吃午餐，最後到第一牧志公設市場買海鮮帶回去煮。', tags:['🆓','🐟 買海鮮'],
-    steps:['停車（避開機械式車位）','步行逛國際通','午餐（店家待選）','逛平和通、市場本通','最後進牧志公設市場 1 樓買海鮮（帶保冷袋／買冰塊）','走回停車場'],
-    notes:['也可以改去泊いゆまち（漁港直營，6:00～18:00，在回飯店的路上；早上魚比較多）。']},
-   {t:'15:00', end:'', place:'lodging', mode:'car', est:20, title:'回飯店、煮晚餐', todo:'海鮮先放冰箱，休息一下再用飯店廚房煮晚餐。', tags:['🍳 自己煮']}
+   {t:'10:15', end:'12:40', place:'kokusai', mode:'car', est:15, title:'國際通＋午餐', todo:'停附近收費停車場，逛國際通、平和通，吃午餐。', tags:['🆓'],
+    steps:['停車（避開機械式車位）','步行逛國際通','逛平和通、市場本通','午餐（店家待選）','走回停車場']},
+   {t:'13:20', end:'16:00', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票','⏰ 16:00 最後入場'],
+    steps:['停免費停車場','玉泉洞（全長約 890 公尺）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood']},
+   {t:'16:40', end:'17:10', place:'kokusai', mode:'car', est:40, title:'牧志市場買海產', todo:'到第一牧志公設市場 1 樓買海鮮帶回去煮（帶保冷袋／買冰塊）。', tags:['🐟 買海鮮','🕘 開到 21:00'],
+    notes:['備案：泊いゆまち（漁港直營，開到 18:00，在回飯店的路上；傍晚很多店已經賣完）。']},
+   {t:'17:40', end:'', place:'lodging', mode:'car', est:30, title:'回飯店煮晚餐', todo:'用飯店廚房煮海鮮，大約 19:00 開飯。', tags:['🍳 自己煮']}
  ]},
- {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
-   {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
-   {t:'09:10', end:'12:00', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
-    steps:['停免費停車場','玉泉洞（全長約 890 公尺）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood'], alerts:['9:00 開門，到的時候剛好開。']},
-   {t:'12:00', end:'13:00', pending:'待選', title:'南部午餐', todo:'店家待選；也可以直接到 iias 吃。', food:['hamabe','owFood']},
-   {t:'13:30', end:'15:40', place:'iias', mode:'car', est:30, title:'iias 沖繩豐崎 買伴手禮', todo:'一次買齊伴手禮；超市零食適合大量分送。離還車的店很近。', tags:['🛍️ 伴手禮','🅿️ 停車場']},
-   {t:'15:50', end:'16:25', place:'senaga', mode:'car', est:10, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓','時間夠才去'], skip:true, food:['pancake']},
-   {t:'16:30', end:'16:45', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車，伴手禮裝箱。'},
+ {date:'4/20', wake:'08:00', wd:'二', title:'瀨長島＋伴手禮＋回程', color:'#E8D9F0', stops:[
+   {t:'09:30', end:'09:30', place:'lodging', title:'退房、行李上車', todo:'8:00 起床，9:30 退房出發。'},
+   {t:'10:10', end:'12:00', place:'senaga', mode:'car', est:40, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓'], food:['pancake']},
+   {t:'12:10', end:'16:00', place:'iias', mode:'car', est:10, title:'iias 沖繩豐崎 午餐＋伴手禮', todo:'館內吃午餐，一次買齊伴手禮；超市零食適合大量分送。離還車的店很近。', tags:['🛍️ 伴手禮','🍴 午餐']},
+   {t:'16:15', end:'16:30', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車，伴手禮裝箱。'},
    {t:'17:00', end:'17:20', place:'rental', mode:'car', est:20, title:'還車（固定 17:00）', todo:'17:00 準時還車，搭接駁車去機場。', tags:['⏰ 固定'], fixed:true, big:true},
    {t:'17:40', end:'19:05', place:'airport', mode:'shuttle', est:15, title:'那霸機場報到・回高雄', todo:'報到、登機。CI133 19:05 起飛，19:50 抵達高雄小港。', tags:['✈️ CI133'], fixed:true}
  ]}
@@ -1640,9 +1656,24 @@ $('btnFit').addEventListener('click',function(){closeSheet(); fitDay();});
 
 /* ---------- static parts ---------- */
 $('dates').textContent=META.dates;
+var _chipsDone=function(){$('chips').insertAdjacentHTML('beforeend','<a class="chip" href="#tableView">📋 全程表格</a>');};
 $('chips').innerHTML=['👨‍👩‍👧‍👦 '+META.people,'✈️ '+META.flightGo,'✈️ '+META.flightBack,'🏠 '+META.lodgingLabel,'🚙 '+META.car,'🎆 4/17 煙火（固定）'].map(function(t,i){return '<span class="chip'+(/待/.test(t)?' tbc':'')+'">'+esc(t)+'</span>';}).join('');
+_chipsDone();
 $('days').innerHTML=DAYS.map(function(d,i){return '<button class="day-btn" role="tab" aria-selected="false" data-d="'+i+'"><b>'+d.date+'</b><small>'+d.wd+'・'+esc(d.title)+'</small></button>';}).join('');
 document.querySelectorAll('.day-btn').forEach(function(b){b.addEventListener('click',function(){buildDay(+b.getAttribute('data-d'));});});
+(function(){
+  function stayOf(s){var a=toMin(s.t),b=toMin(s.end);return (a!=null&&b!=null&&b>a)?fmtDur(b-a):'—';}
+  function driveOf(m,e,n){if(!e) return '—';return modeName(m||'car')+' '+e+' 分'+(n?'（'+n+'）':'');}
+  $('tblDays').innerHTML=DAYS.map(function(d){
+    var rows=d.stops.map(function(s){
+      var name=s.title, drive=driveOf(s.mode,s.est,s.estNote), cls='';
+      if(s.choice){ var o=s.choice.options; name=s.title+'：'+o.map(function(x){return x.label;}).join('／'); drive=driveOf(o[0].mode,o[0].est); cls=' class="opt"'; }
+      if(s.skip) name+='（可跳過）';
+      return '<tr'+cls+'><td class="t">'+esc(s.t||'—')+(s.end&&s.end!==s.t?'～'+esc(s.end):'')+'</td><td>'+esc(name)+'</td><td>'+esc(drive)+'</td><td>'+esc(stayOf(s))+'</td></tr>';
+    }).join('');
+    return '<div class="tday"><h3 style="background:'+d.color+'">'+esc(d.date)+'（'+esc(d.wd)+'）'+esc(d.title)+(d.wake?'<small>⏰ '+esc(d.wake)+' 起床</small>':'')+'</h3><table><thead><tr><th>時間</th><th>行程</th><th>車程</th><th>停留</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }).join('');
+})();
 $('todo').innerHTML=POOL.todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
 $('wish').innerHTML=POOL.wish.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
 $('cut').innerHTML=POOL.cut.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
