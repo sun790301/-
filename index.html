@@ -932,6 +932,7 @@ var SRC = {
   maeda: {name:'るるぶ｜真栄田岬', url:'https://rurubu.jp/andmore/spot/80043197'},
   makishi: {name:'るるぶ｜第一牧志公設市場', url:'https://rurubu.jp/andmore/spot/80042438'},
   naminoue: {name:'るるぶ｜波上宮', url:'https://rurubu.jp/andmore/spot/80042428'},
+  makishiG: {name:'GLTJP｜第一牧志公設市場', url:'https://www.gltjp.com/en/directory/item/13361/'},
   parco: {name:'GLTJP｜PARCO CITY', url:'https://www.gltjp.com/zh-hant/directory/item/16778/'},
   umikaji: {name:'るるぶ｜瀬長島ウミカジテラス', url:'https://rurubu.jp/andmore/spot/80085405'},
   sorahashi: {name:'GLTJP｜古宇利の駅 ソラハシ', url:'https://www.gltjp.com/ja/directory/item/18366/'},
@@ -1031,7 +1032,7 @@ var INFO = {
     {k:'店舖', v:'那霸機場店｜沖縄県豊見城市名嘉地256-5｜0988-508-070', s:'ok', src:'car'},
     {k:'車型', v:'VELLFIRE 同等級・禁煙車・1 台', s:'ok', src:'car'},
     {k:'費用', v:'基本 ¥55,000＋安心保險 ¥5,500＝¥60,500', s:'ok', src:'car'},
-    {k:'接駁', v:'機場與指定飯店接駁（範圍內）；4/16 從小祿 Y\'s Inn 出發，要事先確認接送時間', s:'tbc'}
+    {k:'接駁', v:'機場與指定飯店接駁（範圍內）；4/16 從浦添飯店出發，要先問在不在範圍內', s:'tbc'}
   ],
   naminoue: [
     {k:'參拜時間', v:'9:00～17:00（社務所），無固定公休', s:'ok', src:'naminoue'},
@@ -1039,7 +1040,7 @@ var INFO = {
     {k:'停車', v:'約 20 個免費車位，滿了要找附近收費停車場', s:'ok', src:'naminoue'}
   ],
   kokusai: [
-    {k:'牧志市場營業', v:'8:00～22:00（依店家不同），公休依店家', s:'ok', src:'makishi'},
+    {k:'牧志市場營業', v:'8:00～21:00；每月第 4 個週日公休（4/19 是週一，有開）', s:'ok', src:'makishiG'},
     {k:'2F 食堂時間', v:'查不到統一時間', s:'tbc'},
     {k:'停車', v:'國際通沒有專屬停車場，停附近收費停車場（Vellfire 避開機械式）', s:'tbc'}
   ],
@@ -1091,7 +1092,7 @@ var INFO = {
     {k:'P7 位置', v:'P7 離水族館最近，實際入口以現場指示為準', s:'tbc'}
   ],
   churaumi: [
-    {k:'營業時間', v:'一般期 8:30～18:30（最終入館 17:30）；4/27～5/6 才延長到 20:00，4/19 屬一般期', s:'ok', src:'churaumiSeason'},
+    {k:'營業時間', v:'一般期 8:30～18:30（最終入館 17:30）；4/27～5/6 才延長到 20:00，4/16 屬一般期', s:'ok', src:'churaumiSeason'},
     {k:'門票', v:'大人 ¥2,180｜高中 ¥1,440｜國中小 ¥710｜6 歲以下免費｜當日可再入館', s:'ok', src:'churaumiInfo'},
     {k:'公休', v:'全年無休', s:'ok', src:'churaumiInfo'},
     {k:'海豚秀（オキちゃん劇場）', v:'10:30／11:30／13:00／15:00／17:00，約 20 分鐘，免費', s:'ok', src:'churaumiShow'},
@@ -1159,16 +1160,19 @@ var DAYS = [
     notes:['入住時間待確認。']},
    {t:'20:00', end:'21:00', pending:'飯店附近・待選', title:'晚餐', todo:'飯店附近吃，或先買便利商店／超市當晚餐。', food:[]}
  ]},
- {date:'4/16', wd:'五', title:'取車＋那霸', color:'#A8D3E6', stops:[
+ {date:'4/16', wd:'五', title:'取車＋美麗海', color:'#F6D27A', stops:[
    {t:'09:15', end:'09:15', place:'lodging', title:'出發去取車', todo:'搭計程車或租車公司接送去那霸機場店。', tags:['🚐 待確認接送'], notes:['先問沖縄租車：浦添勢理客在不在「指定飯店接駁」範圍內。']},
-   {t:'10:00', end:'10:30', place:'rental', mode:'taxi', est:30, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true, notes:['取車後才開始自駕。']},
-   {t:'10:50', end:'11:40', place:'furin', mode:'car', est:20, title:'風林火山 早午餐', todo:'吃高湯茶泡飯。店裡只有吧台座位，8 人可能要分批坐。', tags:['🍚 7:00～14:00','🅿️ 附近投幣停車'], food:['furinF']},
-   {t:'11:50', end:'12:40', place:'naminoue', mode:'car', est:5, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
-    steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海','走回停車場']},
-   {t:'13:00', end:'15:30', place:'kokusai', mode:'car', est:15, title:'國際通＋牧志市場買海鮮', todo:'停附近收費停車場，逛國際通，最後到第一牧志公設市場買海鮮帶回去煮。', tags:['🆓','🐟 買海鮮'],
-    steps:['停車（避開機械式車位）','步行逛國際通','逛平和通、市場本通','最後進牧志公設市場 1 樓買海鮮（保冷袋／冰塊）','走回停車場'],
-    notes:['也可以改去泊いゆまち（漁港直營，6:00～18:00，在回飯店的路上，但下午有些店會賣完收攤）。']},
-   {t:'16:00', end:'', place:'lodging', mode:'car', est:20, title:'回飯店煮晚餐', todo:'用飯店廚房煮海鮮當晚餐。', tags:['🍳 自己煮']}
+   {t:'10:00', end:'10:30', place:'rental', mode:'taxi', est:30, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true, notes:['取車後直接走高速公路往北。']},
+   {t:'12:10', end:'12:20', place:'expoP7', mode:'car', est:100, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。路上可以在休息區或便利商店買點東西墊胃。', tags:['🅿️ 免費']},
+   {t:'12:25', end:'16:30', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'下午場次剛好接得上，照時間走。', tags:['🎫 水族館門票'],
+    steps:['12:40 前往海豚劇場、找座位','13:00～13:20 海豚秀（免費）','13:30～14:20 園區內午餐','14:20～14:50 水族館前半段','15:00 黑潮之海給餌解說（含鯨鯊）','15:20～16:20 其他展區、紀念品','16:30 回停車場'],
+    food:['oceanBlue','inoh'], alerts:['15:00 也有一場海豚秀，跟鯨鯊解說同時，選一個；17:00 還有最後一場。']},
+   {t:'16:35', end:'16:40', place:'expoP7', mode:'walk', est:5, title:'回停車場', todo:'時間夠就開去古宇利島，累了直接去吃晚餐。'},
+   {t:'17:10', end:'18:15', place:'kouri', mode:'car', est:30, title:'古宇利大橋＋古宇利海灘', todo:'過橋、海灘散步拍照。', tags:['🆓','時間夠才去'], skip:true,
+    steps:['開車過古宇利大橋','停海灘附近停車場','古宇利海灘散步、拍大橋'], food:['sorahashi']},
+   {t:'18:45', end:'20:00', title:'名護附近晚餐', todo:'候選：やんばる家豬排（需訂位）。選定後加入路線。',
+    choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
+   {t:'21:15', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
  ]},
  {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
    {t:'10:00', end:'10:00', place:'lodging', title:'從飯店出發', todo:'帶好門票、停車券、浴衣配件。', fixed:true},
@@ -1189,18 +1193,15 @@ var DAYS = [
     steps:['停車','散步、拍照（摩天輪、彩色街區）','到海邊步道看夕陽，預計日落約 18:50（行程預估）','19:00～20:00 晚餐'], food:['avDinner']},
    {t:'20:30', end:'', place:'lodging', mode:'car', est:25, title:'回飯店', todo:'早點休息，隔天 8:00 出發。'}
  ]},
- {date:'4/19', wd:'一', title:'美麗海＋古宇利島', color:'#F6D27A', stops:[
-   {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'8:00 出發（浦添到水族館約 1 小時 40 分）。'},
-   {t:'09:40', end:'09:50', place:'expoP7', mode:'car', est:100, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。', tags:['🅿️ 免費']},
-   {t:'10:00', end:'15:20', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'一整個園區行程，照時間走。', tags:['🎫 水族館門票'],
-    steps:['10:10 前往海豚劇場、找座位','10:30～10:50 海豚秀（免費）','11:00～12:30 水族館前半段','12:30～13:30 園區內午餐','13:30～14:50 黑潮之海、鯨鯊等展區','15:00 黑潮之海給餌解說（含鯨鯊）','15:20 紀念品、洗手間、回停車場'],
-    food:['oceanBlue','inoh'], alerts:['15:00 也有一場海豚秀，跟鯨鯊解說同時，選一個。']},
-   {t:'15:25', end:'15:30', place:'expoP7', mode:'walk', est:5, title:'回停車場', todo:'15:30 開車前往古宇利島。'},
-   {t:'16:00', end:'17:30', place:'kouri', mode:'car', est:30, title:'古宇利大橋＋古宇利海灘', todo:'過橋、海灘散步拍照。', tags:['🆓'],
-    steps:['開車過古宇利大橋','停海灘附近停車場','古宇利海灘散步、拍大橋','有空可逛古宇利島之驛 Sorahashi'], food:['sorahashi']},
-   {t:'18:00', end:'19:30', title:'名護附近晚餐', todo:'候選：やんばる家豬排（需訂位）。選定後加入路線。',
-    choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
-   {t:'20:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息、整理行李。'}
+ {date:'4/19', wd:'一', title:'那霸＋買海鮮', color:'#A8D3E6', stops:[
+   {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'一早出發吃早餐。'},
+   {t:'08:20', end:'09:10', place:'furin', mode:'car', est:20, title:'風林火山 早餐', todo:'吃高湯茶泡飯。店裡只有吧台座位，8 人可能要分批坐。', tags:['🍚 7:00～14:00','🅿️ 附近投幣停車'], food:['furinF']},
+   {t:'09:20', end:'10:10', place:'naminoue', mode:'car', est:5, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
+    steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海','走回停車場']},
+   {t:'10:25', end:'14:30', place:'kokusai', mode:'car', est:15, title:'國際通＋午餐＋牧志市場買海鮮', todo:'停附近收費停車場，逛國際通、吃午餐，最後到第一牧志公設市場買海鮮帶回去煮。', tags:['🆓','🐟 買海鮮'],
+    steps:['停車（避開機械式車位）','步行逛國際通','午餐（店家待選）','逛平和通、市場本通','最後進牧志公設市場 1 樓買海鮮（帶保冷袋／買冰塊）','走回停車場'],
+    notes:['也可以改去泊いゆまち（漁港直營，6:00～18:00，在回飯店的路上；早上魚比較多）。']},
+   {t:'15:00', end:'', place:'lodging', mode:'car', est:20, title:'回飯店、煮晚餐', todo:'海鮮先放冰箱，休息一下再用飯店廚房煮晚餐。', tags:['🍳 自己煮']}
  ]},
  {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
    {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
@@ -1530,7 +1531,7 @@ function infoRows(key){
   }).join('')+'</dl>';
 }
 function hoursOf(key){
-  var t={furin:{open:'07:00',close:'14:00',last:'13:30'},naminoue:{open:'09:00',close:'17:00'},parco:{open:'10:00',close:'22:00'},churaumi:{open:'08:30',close:'18:30',last:'17:30'},okiworld:{open:'09:00',close:'17:30',last:'16:00'},manzamo:{open:'08:00',close:'20:00'},senaga:{open:'10:00',close:'21:00'},maeda:{open:'07:00',close:'19:00',label:'停車場'},kokusai:{open:'08:00',close:'22:00',label:'市場（依店家）'}};
+  var t={furin:{open:'07:00',close:'14:00',last:'13:30'},naminoue:{open:'09:00',close:'17:00'},parco:{open:'10:00',close:'22:00'},churaumi:{open:'08:30',close:'18:30',last:'17:30'},okiworld:{open:'09:00',close:'17:30',last:'16:00'},manzamo:{open:'08:00',close:'20:00'},senaga:{open:'10:00',close:'21:00'},maeda:{open:'07:00',close:'19:00',label:'停車場'},kokusai:{open:'08:00',close:'21:00',label:'市場'}};
   return t[key];
 }
 function autoAlerts(it){
