@@ -942,6 +942,9 @@ var SRC = {
   flight: {name:'中華航空 訂單（使用者提供，時間已異動）', url:''},
   yinn: {name:"Y's Inn Naha Oroku Ekimae 訂單（使用者提供）", url:''},
   aeon: {name:'流通ニュース｜AEON 那霸店營業時間', url:'https://www.ryutsuu.biz/store/p071415.html'},
+  shisa: {name:'Booking.com 訂單總覽（使用者截圖）／LIVE JAPAN 飯店頁', url:'https://livejapan.com/en/in-tokyo/in-pref-other/in-pref-okinawa/spot-lj0126871'},
+  furin: {name:'AutoReserve｜風林火山（使用者提供資料，待電話確認）', url:'https://autoreserve.com/en/restaurants/NevnrDnyyarVGPDsFfEj'},
+  tomari: {name:'おきなわ物語｜泊いゆまち', url:'https://www.okinawastory.jp/spot/600010245'},
   tsudo: {name:'るるぶ｜通堂 小禄本店', url:'https://rurubu.jp/andmore/spot/80042405'},
   car: {name:'沖縄租車 預約資料（使用者提供）', url:'https://tc.tabirai.net/car/okinawa/company/carrental-okinawa/branch/?PID=5382'}
 };
@@ -950,8 +953,7 @@ var META = {
   title: '沖繩 6 天 5 夜・琉球海炎祭',
   dates: '2027/4/15（四）～ 4/20（二）',
   people: '6 大 2 小（小孩 7、10 歲）',
-  lodgingLabel: "4/15 Y's Inn 小祿・已訂",
-  lodgingLabel2: '4/16-20 琉球の宿 恩納村真栄田・已訂',
+  lodgingLabel: 'GRAND HOTEL SHISA St 浦添・5 晚（待完成訂房）',
   flightGo: 'CI132 4/15 15:15 高雄 → 18:05 那霸',
   flightBack: 'CI133 4/20 19:05 那霸 → 19:50 高雄',
   car: '沖縄租車 Vellfire 同等級（禁煙）',
@@ -970,8 +972,10 @@ var PLACES = {
   naminoue:  {name:'波上宮＋波之上海灘', jp:'波上宮', lat:26.2213, lng:127.6715},
   kokusai:   {name:'國際通＋牧志市場', jp:'第一牧志公設市場', lat:26.2143, lng:127.6858},
   parco:     {name:'PARCO CITY', jp:'サンエー浦添西海岸 PARCO CITY', lat:26.2606, lng:127.6994},
-  lodging:   {name:'琉球の宿', jp:'恩納村真栄田', lat:26.4395, lng:127.7810, approx:true, icon:'home',
-              addr:'沖縄県恩納村真栄田'},
+  lodging:   {name:'GRAND HOTEL SHISA St', jp:'グランドホテル シーサーストリート沖縄 浦添市勢理客', lat:26.2470, lng:127.7030, approx:true, icon:'home',
+              addr:'沖縄県浦添市勢理客'},
+  furin:     {name:'風林火山（高湯茶泡飯）', jp:'風林火山 那覇市久米2-5-2', lat:26.2157, lng:127.6772, approx:true},
+  tomari:    {name:'泊いゆまち 漁港市場', jp:'泊いゆまち 那覇市港町1-1-18', lat:26.2318, lng:127.6818, approx:true},
   seaside:   {name:'宜野灣海濱公園', jp:'宜野湾海浜公園 トロピカルビーチ', lat:26.2783, lng:127.7318, icon:'fire'},
   stayBeach: {name:'住宿附近海灘', jp:'真栄田 ビーチ', lat:26.4378, lng:127.7786, approx:true},
   maeda:     {name:'真榮田岬', jp:'真栄田岬', lat:26.4441, lng:127.7738},
@@ -1010,6 +1014,17 @@ var INFO = {
     {k:'訂位', v:'網路上沒寫可以訂位，現場排隊', s:'ok', src:'tsudo'},
     {k:'地址', v:'那霸市金城5-4-6，離 Y\'s Inn 走路幾分鐘', s:'ok', src:'tsudo'}
   ],
+  furin: [
+    {k:'營業時間', v:'7:00～14:00（L.O. 13:30），網站沒寫公休日', s:'ok', src:'furin'},
+    {k:'座位', v:'只有吧台座位，8 人可能要分批', s:'ok', src:'furin'},
+    {k:'停車', v:'店家沒有停車場，附近有投幣式停車場', s:'ok', src:'furin'},
+    {k:'電話', v:'098-943-3100（資料為網友提供，出發前打電話確認）', s:'tbc', src:'furin'}
+  ],
+  tomari: [
+    {k:'營業時間', v:'6:00～18:00，公休依店家', s:'ok', src:'tomari'},
+    {k:'說明', v:'泊漁港直營市場，20 多家鮮魚店；有些店賣完就提早收，建議早上去', s:'ok', src:'tomari'},
+    {k:'停車', v:'有停車場', s:'ok', src:'tomari'}
+  ],
   rental: [
     {k:'取車', v:'2027/4/16（五）10:00', s:'ok', src:'car'},
     {k:'還車', v:'2027/4/20（二）17:00（固定）', s:'ok', src:'car'},
@@ -1033,20 +1048,14 @@ var INFO = {
     {k:'停車', v:'車位數與收費', s:'tbc'}
   ],
   lodging: [
-    {k:'狀態', v:'已訂 4 晚（4/16→4/20），總價 NT$18,385（Booking；4/11 前可免費取消）', s:'ok', src:'guide'},
-    {k:'地址', v:'沖縄県恩納村真栄田（詳細地址看 Booking）', s:'ok', src:'booking'},
-    {k:'入住', v:'15:00 起；不能提早入住，入住前後也不寄放行李', s:'ok', src:'guide'},
-    {k:'退房', v:'10:00 前；鑰匙放回鑰匙盒', s:'ok', src:'guide'},
-    {k:'停車', v:'專用車位 1 個（從前面數第 2 格 No.2），不能停其他格或路邊；Vellfire 尺寸未特別說明', s:'ok', src:'guide'},
-    {k:'房型', v:'閣樓 2 層各 2 張半雙人床＋客廳榻榻米床墊 2 組（最多 6 人）；120 吋投影機；大浴缸附電視', s:'ok', src:'guide'},
-    {k:'設備', v:'廚房（IH 爐、電子鍋、微波爐）、洗衣機＋烘乾機、露台桌；微波爐和 IH 同時用會跳電', s:'ok', src:'guide'},
-    {k:'規定', v:'全面禁菸（含電子菸）、22:00 後保持安靜、禁止派對與放煙火、室內脫鞋、門窗別一直開著（防蚊）', s:'ok', src:'guide'},
-    {k:'BBQ', v:'使用費 ¥3,000，自己清乾淨就免費；木炭、食材去超市買', s:'ok', src:'guide'},
-    {k:'垃圾', v:'分 4 類裝透明袋：可燃／寶特瓶（拿掉蓋子標籤、沖洗）／罐類／玻璃瓶，退房時留在房內', s:'ok', src:'guide'},
-    {k:'附近買東西', v:'真榮田共同賣店 車程 4 分（到 21:00）；LAWSON 讀谷長濱店 車程 4 分（24 小時）；Town Plaza Kanehide 讀谷店 車程 10 分（大超市，到 23:00）', s:'ok', src:'guide'},
-    {k:'附近景點', v:'瀨名波海灘 車程 3 分；青之洞窟（真榮田岬）5 分；殘波岬 10 分（看夕陽）', s:'ok', src:'guide'},
-    {k:'退房前', v:'關冷氣燈具家電、登出 Netflix／YouTube、垃圾分類、塞回浴缸塞子、鎖門放回鑰匙', s:'ok', src:'guide'},
-    {k:'聯絡屋主', v:'用 Booking 的訊息功能；緊急：警察 110、救護車／火災 119', s:'ok', src:'guide'}
+    {k:'狀態', v:'Booking 已到「最後一步」，還沒按下完成訂房；完成後再改成已訂', s:'tbc', src:'shisa'},
+    {k:'日期', v:'4/15（四）入住 → 4/20（二）退房，5 晚，6 大 2 小', s:'ok', src:'shisa'},
+    {k:'價格', v:'TWD 24,408（Genius 折扣後；可能產生額外費用）', s:'ok', src:'shisa'},
+    {k:'地址', v:'沖縄県浦添市勢理客（詳細地址看 Booking）', s:'ok', src:'shisa'},
+    {k:'房型', v:'4 房別墅型；廚房（微波爐、烤麵包機）、浴缸、洗衣機', s:'ok', src:'shisa'},
+    {k:'停車', v:'有停車場；費用、Vellfire 停不停得下待確認', s:'tbc', src:'shisa'},
+    {k:'入住／退房', v:'時間待確認（看訂房確認信）', s:'tbc'},
+    {k:'取消', v:'訂好後記得取消 Y\'s Inn 和琉球の宿（兩家都可以免費取消）', s:'tbc'}
   ],
   seaside: [
     {k:'2027 舉辦日', v:'使用者告知 4/17（六）；官方 2027 正式公告查詢時尚未發布', s:'tbc', src:'kaiensai'},
@@ -1128,6 +1137,7 @@ var FOOD = {
   owFood:    {name:'沖繩世界園內餐廳', dish:'沖繩料理自助餐（待確認）', from:'園內', hours:'待確認', s:'tbc', q:'おきなわワールド レストラン'},
   tsudoF:    {name:'通堂拉麵 小祿本店', dish:'男味（豚骨）／女味（雞湯）拉麵', from:'從 Y\'s Inn 步行幾分鐘', hours:'11:00～0:30（0:00 L.O.）', s:'ok', q:'通堂 小禄本店'},
   aeonF:     {name:'AEON 那霸店 美食街／超市', dish:'先買點小東西給小孩墊胃', from:'AEON 館內', hours:'超市到 23:00', s:'ok', q:'イオン那覇店'},
+  furinF:    {name:'風林火山', dish:'高湯茶泡飯套餐（鮭魚／梅子／明太子）', from:'久米，波上宮開車約 5 分', hours:'7:00～14:00（L.O. 13:30）', s:'ok', q:'風林火山 那覇 久米'},
   pancake:   {name:'幸せのパンケーキ 瀨長島店', dish:'舒芙蕾鬆餅（你的候選清單）', from:'ウミカジテラス內', hours:'待確認', s:'tbc', q:'幸せのパンケーキ ウミカジテラス'}
 };
 
@@ -1143,67 +1153,59 @@ var FOOD = {
   fixed:true   固定行程
 */
 var DAYS = [
- {date:'4/15', wd:'四', title:'抵達＋小祿', color:'#F7C9B8', stops:[
+ {date:'4/15', wd:'四', title:'抵達＋入住', color:'#F7C9B8', stops:[
    {t:'18:05', end:'19:00', place:'airport', title:'抵達那霸機場', todo:'CI132 15:15 高雄出發，18:05 抵達；入境、領行李。', tags:['✈️ CI132'], fixed:true},
-   {t:'19:20', end:'19:40', place:'yinn', mode:'rail', est:15, title:"小祿 Y's Inn 放行李", todo:'搭單軌電車到小祿站（2 站）或計程車，Check-in 放行李（16:00 後可入住）。', tags:['🏠 已訂'],
-    notes:["飯店沒有機場接送（機場接送是租車公司的）。",'8 人＋行李搭計程車要 2 台。']},
-   {t:'19:45', end:'21:30', place:'aeon', mode:'walk', est:5, title:'AEON 那霸店', todo:'逛街、超市採買。專門店 22:00 關，所以先逛再吃。', tags:['🛒 專門店到 22:00'], food:['aeonF'],
-    notes:['小孩會餓的話，先在美食街或超市買點小東西墊胃。']},
-   {t:'21:40', end:'22:40', place:'tsudo', mode:'walk', est:5, title:'通堂拉麵 小祿本店', todo:'吃拉麵當晚餐。不能訂位，現場排隊。', tags:['🍜 營業到 00:30'], food:['tsudoF']},
-   {t:'22:50', end:'', place:'yinn', mode:'walk', est:5, title:"回 Y's Inn 休息", todo:'早點睡，隔天 10:00 取車。'}
+   {t:'19:30', end:'20:00', place:'lodging', mode:'taxi', est:25, title:'GRAND HOTEL SHISA 入住', todo:'還沒有車，搭計程車到浦添（8 人＋行李要 2 台）。', tags:['🏠 5 晚'],
+    notes:['入住時間待確認。']},
+   {t:'20:00', end:'21:00', pending:'飯店附近・待選', title:'晚餐', todo:'飯店附近吃，或先買便利商店／超市當晚餐。', food:[]}
  ]},
- {date:'4/16', wd:'五', title:'那霸＋購物', color:'#A8D3E6', stops:[
-   {t:'09:30', end:'09:40', place:'yinn', title:"Y's Inn 退房", todo:'退房（10:00 前），等租車公司接送去取車。', tags:['🚐 租車公司接送'], notes:['事先跟沖縄租車確認飯店接送時間與上車地點。']},
-   {t:'10:00', end:'10:30', place:'rental', mode:'shuttle', est:10, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true,
-    notes:['取車後才開始自駕。']},
-   {t:'10:50', end:'11:40', place:'naminoue', mode:'car', est:20, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
-    steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海、拍橋下風景','走回停車場'], food:[]},
-   {t:'11:55', end:'14:00', place:'kokusai', mode:'car', est:15, title:'國際通＋牧志市場＋午餐', todo:'停附近收費停車場，逛國際通、市場、吃午餐。', tags:['🆓','💴 午餐'],
-    steps:['停車（避開機械式車位）','步行逛國際通','進牧志公設市場，1 樓挑海鮮','2 樓食堂代煮當午餐','逛平和通、市場本通，走回停車場'], food:['makishi2f','hanagasa']},
-   {t:'14:30', end:'16:30', place:'parco', mode:'car', est:20, title:'PARCO CITY＋3COINS+', todo:'逛街、買小東西，累了就直接回住宿。', tags:['累了可跳過'], skip:true, food:['parcoFood']},
-   {t:'17:30', end:'', place:'lodging', mode:'car', est:45, title:'抵達恩納入住', todo:'入住、整理行李。', tags:['🏠 15:00 後入住'],
-    notes:['若跳過 PARCO CITY，從國際通直接開過來約 55 分鐘。','15:00 前不能入住、也不能先寄放行李。','鑰匙盒密碼當天看 Booking 訊息；車停專用 No.2 車位。']},
-   {t:'18:15', end:'18:45', pending:'住宿附近', title:'超市採買', todo:'買早餐、飲料：LAWSON 讀谷長濱店（車程 4 分，24 小時）或 Town Plaza Kanehide 讀谷店（車程 10 分，到 23:00）。', tags:['可跳過']},
-   {t:'19:00', end:'', pending:'待選', title:'住宿附近晚餐', todo:'店家待選。', food:[]}
+ {date:'4/16', wd:'五', title:'取車＋那霸', color:'#A8D3E6', stops:[
+   {t:'09:15', end:'09:15', place:'lodging', title:'出發去取車', todo:'搭計程車或租車公司接送去那霸機場店。', tags:['🚐 待確認接送'], notes:['先問沖縄租車：浦添勢理客在不在「指定飯店接駁」範圍內。']},
+   {t:'10:00', end:'10:30', place:'rental', mode:'taxi', est:30, title:'沖縄租車那霸機場店取車', todo:'10:00 取車，檢查車況、加裝兒童座椅（若有需要）。', tags:['🚙 Vellfire'], fixed:true, notes:['取車後才開始自駕。']},
+   {t:'10:50', end:'11:40', place:'furin', mode:'car', est:20, title:'風林火山 早午餐', todo:'吃高湯茶泡飯。店裡只有吧台座位，8 人可能要分批坐。', tags:['🍚 7:00～14:00','🅿️ 附近投幣停車'], food:['furinF']},
+   {t:'11:50', end:'12:40', place:'naminoue', mode:'car', est:5, title:'波上宮＋波之上海灘', todo:'參拜波上宮，再走到下方的波之上海灘拍照。', tags:['🆓'],
+    steps:['停波上宮免費停車場（約 20 台）','步行上階梯到拜殿參拜','步行到波之上海灘看海','走回停車場']},
+   {t:'13:00', end:'15:30', place:'kokusai', mode:'car', est:15, title:'國際通＋牧志市場買海鮮', todo:'停附近收費停車場，逛國際通，最後到第一牧志公設市場買海鮮帶回去煮。', tags:['🆓','🐟 買海鮮'],
+    steps:['停車（避開機械式車位）','步行逛國際通','逛平和通、市場本通','最後進牧志公設市場 1 樓買海鮮（保冷袋／冰塊）','走回停車場'],
+    notes:['也可以改去泊いゆまち（漁港直營，6:00～18:00，在回飯店的路上，但下午有些店會賣完收攤）。']},
+   {t:'16:00', end:'', place:'lodging', mode:'car', est:20, title:'回飯店煮晚餐', todo:'用飯店廚房煮海鮮當晚餐。', tags:['🍳 自己煮']}
  ]},
  {date:'4/17', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
-   {t:'09:45', end:'09:45', place:'lodging', title:'從住宿出發', todo:'帶好門票、停車券、浴衣配件。', fixed:true},
+   {t:'10:00', end:'10:00', place:'lodging', title:'從飯店出發', todo:'帶好門票、停車券、浴衣配件。', fixed:true},
    {t:'10:30', end:'12:30', pending:'宜野灣或北谷・店家待選・需預約', title:'浴衣／和服妝髮', todo:'選定店家後加入路線。', tags:['💴 需預約'], fixed:true},
    {t:'12:30', end:'13:30', pending:'待選', title:'午餐', todo:'妝髮店附近。', food:['hamasushi'], fixed:true},
-   {t:'14:30', end:'20:30', place:'seaside', mode:'car', est:40, title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
-    todo:'停車、入場、找位置、看煙火。', tags:['🎫 入場券','🅿️ 停車券','固定行程'],
-    steps:['14:00 從午餐地點出發前往海濱公園（行程預估）','約 14:30 抵達、停車（2026 年停車場 14:30 開放）','約 15:00 預計入場（行程預估；2026 年官方開場 15:00）','逛攤位、拍照、找位置（官方建議 17:00 前到）','煙火：參考 2026 年官方 19:00 開始、約 1 小時（2027 待公告）','約 20:30 散場、回停車場'],
+   {t:'14:30', end:'20:30', place:'seaside', mode:'car', est:15, title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
+    todo:'停車、入場、找位置、看煙火。', tags:['🎫 SA 區 ×8','🅿️ 停車券','固定行程'],
+    steps:['約 14:30 抵達、停車（2026 年停車場 14:30 開放）','約 15:00 入場（2026 年官方開場 15:00）','逛攤位、拍照、找位置','煙火：參考 2026 年 19:00 開始、約 1 小時（2027 待公告）','約 20:30 散場、回停車場'],
     alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。','2027 年舉辦日與時間請以官網公告為準。']},
-   {t:'21:45', end:'', place:'lodging', mode:'car', est:40, estNote:'散場塞車，預估 1 小時以上', title:'散場回住宿', todo:'回住宿休息。', tags:['預估 1 小時以上']}
+   {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上', title:'散場回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
  ]},
- {date:'4/18', wd:'日', title:'海邊＋美國村', color:'#B9DAA5', stops:[
-   {t:'09:30', end:'10:00', place:'lodging', title:'睡飽、早餐', todo:'煙火隔天，慢慢來。'},
-   {t:'10:05', end:'11:00', place:'stayBeach', mode:'walk', est:5, title:'住宿附近海灘', todo:'走路到海灘玩水、散步。'},
-   {t:'11:10', end:'12:10', place:'maeda', mode:'car', est:5, title:'真榮田岬', todo:'看青之洞窟一帶的海、拍照。', tags:['🅿️ 每小時 ¥100']},
+ {date:'4/18', wd:'日', title:'恩納海岸＋美國村', color:'#B9DAA5', stops:[
+   {t:'09:30', end:'09:30', place:'lodging', title:'睡飽、出發', todo:'煙火隔天，慢慢來。'},
+   {t:'10:30', end:'12:00', place:'maeda', mode:'car', est:50, title:'真榮田岬', todo:'看青之洞窟一帶的海、玩水、拍照。', tags:['🅿️ 每小時 ¥100']},
    {t:'12:15', end:'13:30', pending:'待選', title:'恩納附近午餐', todo:'店家待選。', food:['nakamura']},
    {t:'13:50', end:'14:40', place:'manzamo', mode:'car', est:20, title:'萬座毛', todo:'走步道看象鼻岩。', tags:['🎫 大人 ¥100']},
    {t:'15:30', end:'20:00', place:'av', mode:'car', est:45, title:'美國村', todo:'散步拍照、看夕陽、吃晚餐。', tags:['🆓'],
     steps:['停車','散步、拍照（摩天輪、彩色街區）','到海邊步道看夕陽，預計日落約 18:50（行程預估）','19:00～20:00 晚餐'], food:['avDinner']},
-   {t:'20:35', end:'', place:'lodging', mode:'car', est:35, title:'回住宿', todo:'早點休息，隔天 8:30 出發。'}
+   {t:'20:30', end:'', place:'lodging', mode:'car', est:25, title:'回飯店', todo:'早點休息，隔天 8:00 出發。'}
  ]},
  {date:'4/19', wd:'一', title:'美麗海＋古宇利島', color:'#F6D27A', stops:[
-   {t:'08:30', end:'08:30', place:'lodging', title:'從住宿出發', todo:'8:30 出發。'},
-   {t:'09:30', end:'09:40', place:'expoP7', mode:'car', est:60, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。', tags:['🅿️ 免費']},
-   {t:'09:45', end:'15:20', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'一整個園區行程，照時間走。', tags:['🎫 水族館門票'],
-    steps:['10:00 前往海豚劇場、找座位','10:30～10:50 海豚秀（免費）','11:00～12:30 水族館前半段','12:30～13:30 園區內午餐','13:30～14:50 黑潮之海、鯨鯊等展區','15:00 黑潮之海給餌解說（含鯨鯊，含在門票內）','15:20 紀念品、洗手間、回停車場'],
-    food:['oceanBlue','inoh'],
-    alerts:['15:00 也有一場海豚秀，跟鯨鯊解說同時，選一個。']},
+   {t:'08:00', end:'08:00', place:'lodging', title:'從飯店出發', todo:'8:00 出發（浦添到水族館約 1 小時 40 分）。'},
+   {t:'09:40', end:'09:50', place:'expoP7', mode:'car', est:100, title:'海洋博公園停車', todo:'停 P7（離水族館最近）。', tags:['🅿️ 免費']},
+   {t:'10:00', end:'15:20', place:'churaumi', mode:'walk', est:5, title:'美麗海水族館園區', todo:'一整個園區行程，照時間走。', tags:['🎫 水族館門票'],
+    steps:['10:10 前往海豚劇場、找座位','10:30～10:50 海豚秀（免費）','11:00～12:30 水族館前半段','12:30～13:30 園區內午餐','13:30～14:50 黑潮之海、鯨鯊等展區','15:00 黑潮之海給餌解說（含鯨鯊）','15:20 紀念品、洗手間、回停車場'],
+    food:['oceanBlue','inoh'], alerts:['15:00 也有一場海豚秀，跟鯨鯊解說同時，選一個。']},
    {t:'15:25', end:'15:30', place:'expoP7', mode:'walk', est:5, title:'回停車場', todo:'15:30 開車前往古宇利島。'},
    {t:'16:00', end:'17:30', place:'kouri', mode:'car', est:30, title:'古宇利大橋＋古宇利海灘', todo:'過橋、海灘散步拍照。', tags:['🆓'],
     steps:['開車過古宇利大橋','停海灘附近停車場','古宇利海灘散步、拍大橋','有空可逛古宇利島之驛 Sorahashi'], food:['sorahashi']},
    {t:'18:00', end:'19:30', title:'名護附近晚餐', todo:'候選：やんばる家豬排（需訂位）。選定後加入路線。',
     choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
-   {t:'20:00', end:'', place:'lodging', mode:'car', est:50, title:'回到住宿', todo:'休息、整理行李。'}
+   {t:'20:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息、整理行李。'}
  ]},
  {date:'4/20', wd:'二', title:'南部＋回程', color:'#E8D9F0', stops:[
-   {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房（最晚 10:00）。', notes:['垃圾分 4 類留在房內、塞回浴缸塞子、登出 Netflix／YouTube、鎖門把鑰匙放回鑰匙盒。']},
-   {t:'09:40', end:'13:00', place:'okiworld', mode:'car', est:70, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
-    steps:['停免費停車場','玉泉洞（全長約 890 公尺，步行參觀）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood']},
+   {t:'08:30', end:'08:30', place:'lodging', title:'退房、行李上車', todo:'8:30 退房。'},
+   {t:'09:10', end:'13:00', place:'okiworld', mode:'car', est:40, title:'沖繩世界／玉泉洞', todo:'玉泉洞鐘乳石洞＋王國村。', tags:['🎫 門票'],
+    steps:['停免費停車場','玉泉洞（全長約 890 公尺）','王國村：紅型、琉球玻璃等體驗區','看表演或逛伴手禮'], food:['owFood'], alerts:['9:00 開門，到的時候剛好開。']},
    {t:'13:00', end:'14:00', pending:'待選', title:'南部午餐', todo:'店家待選。', food:['hamabe','owFood']},
    {t:'14:30', end:'15:15', place:'senaga', mode:'car', est:35, title:'瀨長島', todo:'看飛機起降、逛ウミカジテラス。', tags:['🆓','時間夠才去'], skip:true, food:['pancake']},
    {t:'16:00', end:'16:20', pending:'機場附近・加油站待選', title:'加油、整理行李', todo:'滿油還車。'},
@@ -1213,9 +1215,9 @@ var DAYS = [
 ];
 
 var POOL = {
-  cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌'],
-  wish: ['Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','首里城','Hoppepan 麵包店','燒肉店','壽喜燒店'],
-  todo: ['12/25 海炎祭早鳥：SA 區自由席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','跟沖縄租車確認 4/16 飯店接送','問屋主 No.2 車位停不停得下 Vellfire','預約浴衣妝髮（中部的店）','名護晚餐訂位']
+  cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY'],
+  wish: ['Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','PARCO CITY＋3COINS','首里城','燒肉店','壽喜燒店'],
+  todo: ['GRAND HOTEL SHISA 按下完成訂房','取消 Y\'s Inn、琉球の宿（免費取消）','問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','12/25 海炎祭早鳥：SA 區自由席 ×8＋停車券','美麗海水族館門票（3 月底再買）','網路還沒買','預約浴衣妝髮（中部的店）','名護晚餐訂位']
 };
 </script>
 <script>
@@ -1236,8 +1238,8 @@ var SVG = {
   car: '<svg viewBox="0 0 24 24"><path d="M3 16v-4l2-5h14l2 5v4Z" fill="#F6D27A" stroke="#3E3A39" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="2.3" fill="#3E3A39"/><circle cx="16.5" cy="17" r="2.3" fill="#3E3A39"/></svg>',
   p: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.2"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5" fill="none" stroke="#3E3A39" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
-function modeIcon(m){return m==='walk'?SVG.walk:((m==='shuttle'||m==='rail')?SVG.shuttle:SVG.van);}
-function modeName(m){return m==='walk'?'步行':(m==='shuttle'?'接駁車':(m==='rail'?'單軌電車／計程車':'自駕'));}
+function modeIcon(m){return m==='walk'?SVG.walk:((m==='shuttle'||m==='rail'||m==='taxi')?SVG.shuttle:SVG.van);}
+function modeName(m){return m==='walk'?'步行':(m==='shuttle'?'接駁車':(m==='rail'?'單軌電車／計程車':(m==='taxi'?'計程車':'自駕')));}
 
 /* ---------- helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -1366,7 +1368,7 @@ function redrawLeg(L0,fresh){
   L0.line=L.polyline(L0.coords,{color:INK,weight:walk?3:5,opacity:.9,dashArray:walk?'2 9':(sketch?'10 10':null),lineCap:'round',lineJoin:'round'}).addTo(layer);
   if(!walk){ L0.line.setStyle({}); }
   var mid=L0.coords[Math.floor(L0.coords.length/2)];
-  var txt=(walk?(L0.mode==='walk'?'🚶 ':(L0.mode==='rail'?'🚝 ':'🚌 ')):'🚗 ')+'約'+L0.est+'分'+(sketch?'・路線示意':'');
+  var txt=(walk?(L0.mode==='walk'?'🚶 ':(L0.mode==='rail'?'🚝 ':(L0.mode==='taxi'?'🚕 ':'🚌 '))):'🚗 ')+'約'+L0.est+'分'+(sketch?'・路線示意':'');
   L0.chip=L.marker(mid,{interactive:false,icon:L.divIcon({className:'',html:'<span class="leg-chip'+(sketch?' sketch':'')+'">'+txt+'</span>',iconSize:[0,0]})}).addTo(layer);
 }
 function markPins(){
@@ -1528,7 +1530,7 @@ function infoRows(key){
   }).join('')+'</dl>';
 }
 function hoursOf(key){
-  var t={naminoue:{open:'09:00',close:'17:00'},parco:{open:'10:00',close:'22:00'},churaumi:{open:'08:30',close:'18:30',last:'17:30'},okiworld:{open:'09:00',close:'17:30',last:'16:00'},manzamo:{open:'08:00',close:'20:00'},senaga:{open:'10:00',close:'21:00'},maeda:{open:'07:00',close:'19:00',label:'停車場'},kokusai:{open:'08:00',close:'22:00',label:'市場（依店家）'}};
+  var t={furin:{open:'07:00',close:'14:00',last:'13:30'},naminoue:{open:'09:00',close:'17:00'},parco:{open:'10:00',close:'22:00'},churaumi:{open:'08:30',close:'18:30',last:'17:30'},okiworld:{open:'09:00',close:'17:30',last:'16:00'},manzamo:{open:'08:00',close:'20:00'},senaga:{open:'10:00',close:'21:00'},maeda:{open:'07:00',close:'19:00',label:'停車場'},kokusai:{open:'08:00',close:'22:00',label:'市場（依店家）'}};
   return t[key];
 }
 function autoAlerts(it){
@@ -1585,7 +1587,7 @@ $('btnFit').addEventListener('click',function(){closeSheet(); fitDay();});
 
 /* ---------- static parts ---------- */
 $('dates').textContent=META.dates;
-$('chips').innerHTML=['👨‍👩‍👧‍👦 '+META.people,'✈️ '+META.flightGo,'✈️ '+META.flightBack,'🏠 '+META.lodgingLabel,'🏠 '+META.lodgingLabel2,'🚙 '+META.car,'🎆 4/17 煙火（固定）'].map(function(t,i){return '<span class="chip'+(/待/.test(t)?' tbc':'')+'">'+esc(t)+'</span>';}).join('');
+$('chips').innerHTML=['👨‍👩‍👧‍👦 '+META.people,'✈️ '+META.flightGo,'✈️ '+META.flightBack,'🏠 '+META.lodgingLabel,'🚙 '+META.car,'🎆 4/17 煙火（固定）'].map(function(t,i){return '<span class="chip'+(/待/.test(t)?' tbc':'')+'">'+esc(t)+'</span>';}).join('');
 $('days').innerHTML=DAYS.map(function(d,i){return '<button class="day-btn" role="tab" aria-selected="false" data-d="'+i+'"><b>'+d.date+'</b><small>'+d.wd+'・'+esc(d.title)+'</small></button>';}).join('');
 document.querySelectorAll('.day-btn').forEach(function(b){b.addEventListener('click',function(){buildDay(+b.getAttribute('data-d'));});});
 $('todo').innerHTML=POOL.todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
