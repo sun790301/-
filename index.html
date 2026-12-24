@@ -1245,15 +1245,15 @@ var DAYS = [
     choice:{key:'d4dinner', options:[{place:'yanbaru', mode:'car', est:30, label:'やんばる家 豬排（需訂位）'}]}, food:['yanbaruF','banburu'], tags:['💴 需訂位']},
    {t:'21:45', end:'', place:'lodging', mode:'car', est:75, title:'回飯店', todo:'休息。'}
  ]},
- {date:'4/17', wake:'08:30', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
+ {date:'4/17', wake:'08:00', wd:'六', title:'煙火日', color:'#F2A497', fixed:true, stops:[
    {t:'09:45', end:'09:45', place:'lodging', title:'從飯店出發', todo:'早上先去附近採買。'},
-   {t:'10:00', end:'12:00', place:'parco', mode:'car', est:15, title:'PARCO CITY＋3COINS+ 採買＋午餐', todo:'離飯店很近；買煙火要用的東西、逛 3COINS+，在館內吃午餐。', tags:['🛒 採買','🍴 午餐'], food:['parcoFood']},
-   {t:'12:30', end:'14:00', place:'lodging', mode:'car', est:15, title:'回飯店：大人換衣服、簡易妝髮', todo:'大人都自備衣服，在飯店換、自己做簡易妝髮（預估 1.5 小時）。', fixed:true},
-   {t:'14:20', end:'15:20', place:'akane', mode:'car', est:20, title:'茜 AKANE 小孩浴衣租借＋著裝', todo:'14:00 從飯店出發。2 個小孩租浴衣、穿好（預估 1 小時）。', tags:['💴 需預約','👘 和服體驗'], fixed:true,
+   {t:'10:00', end:'11:00', place:'parco', mode:'car', est:15, title:'PARCO CITY＋3COINS+ 採買＋外帶午餐', todo:'離飯店很近；買煙火要用的東西、逛 3COINS+，買午餐外帶回飯店吃。', tags:['🛒 採買','🥡 外帶午餐'], food:['parcoFood']},
+   {t:'11:15', end:'12:35', place:'lodging', mode:'car', est:15, title:'回飯店：午餐、大人換衣服、簡易妝髮', todo:'吃外帶午餐；大人換自備的衣服、做簡易妝髮。', fixed:true},
+   {t:'13:00', end:'14:00', place:'akane', mode:'car', est:20, title:'茜 AKANE 小孩浴衣租借＋著裝', todo:'12:40 從飯店出發，13:00 預約。2 個小孩租浴衣、穿好（預估 1 小時），14:05 出發去會場。', tags:['💴 需預約','👘 和服體驗'], fixed:true,
     notes:['店在那霸久茂地，會場在北邊的宜野灣，要往回開。','店家營業到 18:00，當天和 4/18 晚上都來不及還；最快 4/19 下午逛國際通時（18:00 前）還，要先問店家可不可以晚還。']},
-   {t:'16:00', end:'20:30', place:'seaside', mode:'car', est:40, estNote:'煙火日會塞車', title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
-    todo:'停車、入場、看煙火。Ex 席是指定區，不用急著搶位置。', tags:['🎫 Ex 席 ×8 已買','🅿️ 停車券','固定行程'],
-    steps:['約 16:00 抵達、停車（15:00 已開場）','Ex 席是指定區的椅子，不用排隊搶位','逛出店區、拍照，到 Ex 區找我們的位置','19:00 煙火開演、約 1 小時','約 20:30 散場、回停車場'],
+   {t:'14:50', end:'20:30', place:'seaside', mode:'car', est:45, estNote:'平常約 25 分，煙火日抓 45 分', title:'宜野灣海濱公園・琉球海炎祭', fixed:true,
+    todo:'14:50 停好車，走到入口等 15:00 開場。', tags:['🎫 Ex 席 ×8 已買','🅿️ 停車券','固定行程'],
+    steps:['14:50 停好車（2026 年停車場 14:30 開放，2027 待確認）','走到入口排隊，15:00 開場入場','逛出店區、拍照，到 Ex 區找我們的位置','19:00 煙火開演、約 1 小時','約 20:30 散場、回停車場'],
     alerts:['停車券與入場券分開買，入場券不含停車；停車券當天原則上不賣。']},
    {t:'21:30', end:'22:45', title:'宵夜（可選）', todo:'散場後回那霸久茂地吃宵夜。散場塞車，到的時間大約 21:30～22:00。', choice:{key:'d17late', options:[{place:'shinjidai', mode:'car', est:40, label:'新時代 那霸久茂地（開到 2:00）'}]}, tags:['🌙 宵夜']},
    {t:'21:15', end:'', place:'lodging', mode:'car', est:15, estNote:'散場塞車，可能要 40 分以上；有去吃宵夜約 23:00 回到', title:'回飯店', todo:'回飯店休息。', tags:['散場會塞車']}
@@ -1295,7 +1295,7 @@ var DAYS = [
 var POOL = {
   cut: ['備瀨福木林道','古宇利島景觀下午茶','Big Echo 唱歌','住宿附近海灘（改住浦添）','4/16 PARCO CITY（改到 4/17 早上）'],
   wish: ['CAVE OKINAWA 鐘乳洞（4/18 拿掉）','Tabino Cafe BiseStyle & Rental Trike','はま寿司','くるまえびキッチン TAMAYA','漁師食堂 大ばんぶる舞 本部店','通堂拉麵','AEON 那霸店','首里城','燒肉店','壽喜燒店'],
-  todo: ['問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','海炎祭停車券（入場券已買，停車券另外買）','美麗海水族館門票（3 月底再買）','網路還沒買','預約茜 AKANE 小孩浴衣，問能不能 4/19 下午再還','名護晚餐訂位']
+  todo: ['問飯店停車場停不停得下 Vellfire','問沖縄租車：浦添有沒有飯店接送','海炎祭停車券（入場券已買，停車券另外買）','美麗海水族館門票（3 月底再買）','網路還沒買','預約茜 AKANE 4/17 13:00 小孩浴衣（開門時間待確認），問能不能 4/19 下午再還','名護晚餐訂位']
 };
 </script>
 <script>
